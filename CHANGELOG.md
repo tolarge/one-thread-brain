@@ -9,6 +9,15 @@ All notable changes.
 
 Details: `procedures/update.md`.
 
+## 0.2.2 — 2026-12-13 — your second brain becomes OTB's memory
+
+From the first outside review (an agent judging it for someone with their own second brain: a status file, a rules file, size limits and a lint step), which compared the two file by file and read them as alternatives.
+
+- README (en, ko): new section **"Already have a second brain? Keep it — it becomes OTB's memory"** — a second brain is the record; OTB is the operating structure that makes it usable. The existing second brain plugs in as the memory layer (status file = handoff memo instead of adding `HANDOFF.md`; its rules file, size limits / lint, notes and project folders map onto OTB's pieces), and the section lists what OTB adds on top: main only judges, a worker per job, results in workroom lists, a live status file, readable notes. A **minimum starting point** (core lines such as rules 5 and 6, no hooks) is kept only for tools that can't start workers or run hooks.
+- `procedures/adapters.md`: new note **"Other agent tools — it works, it needs an adapter"** (Antigravity, Codex, Gemini CLI) — an OTB worker is the tool's internal sub-agent (not a session you can reopen; the workroom list and handoff memo carry continuity); the hooks are written for Claude Code and need porting, or an "update the handoff at the end of each task" rule where there is no compaction event; what still works unchanged; how to call workers. Only web chat with no file access runs by hand. Mapping table updated. New **quick start per tool** table (Codex, Antigravity, Gemini CLI, Cursor, others): where the core block goes, how a worker starts, what replaces the compaction hooks; "check the tool's help" where a flag or file can't be confirmed. Not tested on those tools yet. README (en, ko) points to both in one paragraph.
+- README (en, ko), near the top: **"Orchestration with no code to write"** — one main thread, disposable workers, file memory, as a 10-line rules block, a few markdown files and optional hooks.
+- Core block and hooks unchanged.
+
 ## 0.2.1 — 2026-12-13 — one conversation that remembers, and orchestrates
 
 - README (en, ko) rewritten for first-time readers: status line, how-it-works diagram + before/after, quick start with a copy-paste command, who it's for, FAQ, update/uninstall/trouble, privacy, files (now in Korean too), feedback, not-affiliated note; "orchestrates" in the promise and the skill description. Log numbers corrected (1,370 KB → 77 KB right after rollover).

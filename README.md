@@ -16,6 +16,8 @@
 
 Once installed, it is an always-on way of working, not a command you have to remember.
 
+**Orchestration with no code to write.** One main thread that judges, disposable workers that do the work, files that carry the memory — that is agent orchestration. Here it is a 10-line rules block, a few markdown files and optional hooks; the agent tool you already use does the running. No framework, no SDK, no server.
+
 ## How it works
 
 ```mermaid
@@ -104,6 +106,32 @@ With all three, it runs fully; with fewer, it runs with more manual steps — th
 **Plugging in other AIs or tools**: give an external CLI or another company's model *its own workroom and worker*. The room's rules say how to call it; its list records what was asked and what came back. Main briefs a worker, the worker drives the tool, the result lands in files. Swap the tool later and only that room changes.
 
 Two connection layers are kept apart: **Claude Code** (ready here: side sessions, hooks, auto memory) and **other environments** (general guidance for other coding agents via `AGENTS.md`, your own chat app, or plain chat). See [`procedures/adapters.md`](procedures/adapters.md) and `DESIGN.md` §3.
+
+## Already have a second brain? Keep it — it becomes OTB's memory
+
+A second brain is the **record**: what you keep — notes, decisions, a status file, rules. OTB is the **operating structure** that makes that record usable day to day: a main thread that only judges and remembers, disposable workers that do the work, workroom lists and a handoff memo that connect them, and a weight limit so notes stay readable. It is not either/or: your second brain plugs in as OTB's memory layer, and OTB adds how work flows through it.
+
+**Plug your second brain in** — map, don't duplicate
+
+| You already have | Becomes in OTB | Do this |
+|---|---|---|
+| A live status file (e.g. `STATE.md`) | handoff memo | Don't add `HANDOFF.md`. Tell the agent "our handoff memo is `STATE.md`". With hooks: set `handoff.dir` to that file's folder and `handoff.memoFile` to `"STATE.md"`. The hook writes only inside its own marked block at the end and leaves the rest alone; it also keeps `main-session.txt` and `archive/` in that folder (git-ignore them if the folder is published). Raise `memoLimitKB` if your file is bigger. |
+| A rules file (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`) | core block | Put the block into that file between its markers — or only the lines you don't already have. Updates replace only the text between the markers. |
+| Per-document size or line limits, a lint skill | note-weight limit + scan | Keep yours. Set `noteWeight.enabled` to `false`. If your lint only warns, keep rule 6's habit: split heavy notes word-for-word. |
+| Your wiki / notes of facts and decisions | the records (facts & decisions layer) | Point rule 4 at it. OTB reads and writes there; it doesn't start a second store. |
+| Project folders with their own rules and log | workrooms | Such a folder already is a workroom; add a list file only if it has none. |
+
+**What OTB adds on top** — the part a file-by-file comparison misses
+
+- **Main only judges.** Real work goes to a fresh worker per job, so the conversation that holds your context stays light instead of filling up and getting compacted away.
+- **Results land where they are used.** Each job ends with a line in its workroom list and files in the room, not in a chat that scrolls away.
+- **The status file is live.** It is read before answering "where were we?", updated at every checkpoint, and its past copies are mined so open decisions come back as to-dos.
+- **The record stays readable.** Bulk reading happens outside main; notes over their limit are split word-for-word before they stop being read.
+- **New kinds of output get a home first**, then what already piled up is run through it.
+
+**Minimum starting point** — only when your tool can't start workers or run hooks: put the core block (or rules 5 and 6 to begin with) into your rules file and refresh your status file by hand — see "Without hooks" in [`procedures/handoff.md`](procedures/handoff.md). This is the floor, not the recommended setup; the structure pays off once workers do the work.
+
+Other agent tools (Antigravity, Codex, Gemini CLI): it works, with an adapter — workers become the tool's internal sub-agents, the workroom list and handoff memo carry continuity, and the hooks are ported or replaced by an "update the handoff at the end of each task" rule. Only web chat with no file access runs by hand. Not tested there yet — see [`procedures/adapters.md`](procedures/adapters.md#other-agent-tools--it-works-it-needs-an-adapter), with a [quick start per tool](procedures/adapters.md#quick-start-per-tool) (Codex, Antigravity, Gemini CLI, Cursor: where the rules go, how a worker starts, what replaces the hooks).
 
 ## Who it's for
 
