@@ -1,7 +1,8 @@
 # Handoff memo (main thread)
 
 > Only the *current state* of the main thread. Decisions and rules live in memory — don't copy them here.
-> Read this first after compaction. Keep it under 10 KB; delete finished lines.
+> Live memory, not just a safety net: read it before answering "where were we?", point out when a new topic touches section 1 or 2, update it at every checkpoint (job finished, decision made).
+> Read this first after compaction. Keep it under 10 KB; delete finished lines. Past copies in `archive/` are mined regularly for unfinished decisions.
 > The auto section at the bottom is overwritten by the pre-compaction hook. Don't edit it by hand.
 > Write sections 1–5 in the user's language.
 

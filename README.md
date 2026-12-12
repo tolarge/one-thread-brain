@@ -28,6 +28,8 @@ Once installed, it is an always-on way of working, not a command you have to rem
 | Working memory of a topic | the workroom's list |
 | Where we are right now | the handoff memo |
 
+**The handoff memo is live memory**, not just a backup for when the chat gets compressed: ask "where were we?" and the agent reads it before answering; when a new topic touches a decision left open, it says so first; it is updated at every checkpoint; and old copies are mined regularly so unfinished decisions come back as to-dos. Memory you never re-read is a warehouse.
+
 **Workrooms**: a recurring topic gets a permanent folder (short rules, a list, a form). Every job there is a new session that reads the files first and adds one line to the list when it's done. The room remembers; sessions are disposable.
 
 ## Why it works this way
@@ -51,9 +53,21 @@ Nothing is changed without your yes. Requirements: Node.js for the hooks (everyt
 
 Your personal settings (paths, workrooms, limits) live **outside** this repository in `~/.claude/one-thread-brain.local.jsonc` — see [`config.example.jsonc`](config.example.jsonc).
 
-## Other agents
+## Works with any AI — and why
 
-The principles are agent-neutral. [`procedures/adapters.md`](procedures/adapters.md) maps them to Claude Code (desktop and CLI), other coding agents (`AGENTS.md`), and home-made chat apps.
+This is not a feature of one model. It is an operating method made of four habits: **one conversation** for deciding, **separate workers** for doing, **files** for remembering, **size limits** so the files stay readable. Habits don't care which model is underneath; they only need three things from the environment:
+
+| | Needs | Without it |
+|---|---|---|
+| (a) | read and write files | you keep the files; the agent tells you what to save, you paste the index + memo at the start |
+| (b) | hand a job to a separate context that returns only a summary (side session, sub-agent, second chat) | open a second chat window per job, or call the model once per job from a script |
+| (c) | a signal that the context is long, or a regular check | refresh the memo every ~20 turns and at checkpoints; a calendar reminder for the weekly pass |
+
+With all three, it runs fully; with fewer, it runs with more manual steps — the rules stay the same. The rules are plain language and the memory is plain files, so any model reads them the same way.
+
+**Plugging in other AIs or tools**: give an external CLI or another company's model *its own workroom and worker*. The room's rules say how to call it; its list records what was asked and what came back. Main briefs a worker, the worker drives the tool, the result lands in files. Swap the tool later and only that room changes.
+
+Two connection layers are kept apart: **Claude Code** (ready here: side sessions, hooks, auto memory) and **other environments** (general guidance for other coding agents via `AGENTS.md`, your own chat app, or plain chat). See [`procedures/adapters.md`](procedures/adapters.md) and `DESIGN.md` §3.
 
 ## Files
 

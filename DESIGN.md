@@ -1,4 +1,4 @@
-# one-thread-brain — Design (v0.1)
+# one-thread-brain — Design (v0.2)
 
 > *One conversation. Remembers everything. Delegates the rest.*
 
@@ -13,7 +13,9 @@
 
 **기억 세 층** — 사실 · 결정 = 메모리 / 한 주제의 작업 기억 = 작업실 목록 / 지금 상태 = 인계 메모. 대화 자체는 기억으로 믿지 않는다.
 
-**원리 층과 연결 층** — 원리(대화 하나 · 일은 새 일꾼 · 기억은 파일)는 어느 에이전트에나 맞고, Claude Code 연결(하위 세션 · 훅 · 메모리 폴더)은 따로 적어 다른 에이전트 · 직접 만든 채팅 앱에서는 보조 에이전트 · 새 대화 · 예약 실행으로 대신하는 길을 둔다.
+**인계 메모는 살아 있는 기억(0.2)** — 압축 때만 읽지 않는다. "어디까지 했지?"에는 메모 · 지난 사본부터 보고 답하고, 새 주제가 기다리는 결정과 이어지면 먼저 짚고, 일 하나 끝날 때 · 결정이 날 때마다 고친다. 지난 사본은 아침(또는 매주) 점검이 캐서 못 끝낸 결정은 할 일로, 기록할 만한 순간은 재료로 옮긴다. 다시 안 읽는 기억은 창고다.
+
+**어떤 AI든 붙는 이유** — 이 구조는 모델 기능이 아니라 '대화 하나 + 일꾼 분리 + 파일 기억 + 크기 관리'라는 운영 원리다. 필요한 능력은 셋뿐: (a) 파일 읽기 · 쓰기 (b) 일을 별도 맥락에 맡기기 (c) 맥락이 길어졌다는 신호나 주기 점검. 셋이 있으면 그대로 돌고, 없으면 대신하는 길(사용자가 파일 보관 · 두 번째 대화창 · 턴 세기 · 달력 알림)이 있다. 외부 CLI나 다른 AI는 '그 도구만 맡는 작업실과 일꾼'으로 붙인다. 'Claude Code 연결 층'과 '다른 환경 연결 층'을 나눠 적었다.
 
 **언어** — 스킬 파일 · 견본 · 설치 문구는 영어(기계가 읽는 것). 사용자에게 하는 말 · 보고 · 튜토리얼 진행 · 작업실 파일은 사용자의 언어로.
 
@@ -48,21 +50,56 @@ Why split this way: rules that must hold every turn are cheap only if short (①
 
 The core block is inserted **only with the user's consent** and lives between markers (`<!-- one-thread-brain:core:start vX -->` … `end`), so updates replace exactly that block and nothing else.
 
-## 3. Principle layer vs. Claude Code layer
+## 3. Why it works with any AI
 
-The repository keeps the two apart so the method can move to other agents or a home-made chat app.
+### The argument
 
-| Principle (any agent) | Claude Code desktop | Claude Code CLI | Other agents / own app |
-|---|---|---|---|
-| Delegate a job to a fresh worker | `start_session` (side session) | a new `claude` run in the workroom folder, or the Agent tool | new chat/thread whose system prompt is the workroom rules + list; or the agent's own sub-agent |
-| Bulk reading stays out of the main thread | Agent tool inside the worker | Agent tool | sub-agent, or a separate summarizing call |
-| Always-on rules | `~/.claude/CLAUDE.md` | same | `AGENTS.md`, `.cursorrules`, system prompt |
-| Facts & decisions memory | auto-memory folder + `MEMORY.md` index | same | a `memory/` folder of small markdown files + an index file |
-| Note-weight warning | `PostToolUse` hook | same | run `note-weight-scan.js` on a schedule, or before each commit |
-| Handoff before compaction | `PreCompact` / `PostCompact` / `SessionStart(compact)` / `Stop` hooks | same | rule 7 by hand: update the memo every N turns or when the app says the context is long |
-| Archive finished workers | archive session | close the terminal; transcript stays | archive the chat |
+1. **It is an operating method, not a model feature.** The whole thing is four habits: *one conversation* for deciding, *separate workers* for doing, *files* for remembering, *size limits* so files stay readable. None of these depends on how a particular model thinks; they depend on what the agent around the model can do.
+2. **Every habit reduces to three capabilities:**
+   - **(a) Read and write files.** Memory, workroom lists, the handoff memo and the rules are all plain text files.
+   - **(b) Hand a job to a separate context.** A side session, a sub-agent, a second chat, another program — anything whose reading and mistakes do not flow back into the main conversation, and which returns only a summary.
+   - **(c) A signal that the context is getting long, or a regular check.** A compaction event, a token counter, a warning from the app — or simply a schedule ("every N turns", "every morning").
+3. **Any agent that has (a), (b) and (c) can run the method fully.** One that lacks some of them can still run it with a substitute (below), at the cost of more manual steps — the principles do not change.
+4. **The rules are written in plain language and the memory in plain files**, so another model reads them the same way. Nothing is stored in a vendor-specific format.
+5. **Other AIs and tools plug in as workrooms.** An external CLI, another company's model, an image generator: give it *its own workroom and its own worker* — a room whose rules say how to call that tool, a list of what it was asked and what came back, and a form for its results. The main thread never talks to the tool directly; it briefs a worker, the worker drives the tool, the result lands in the room's files. Swapping the tool later changes one room, not the method.
 
-Details for each column: `procedures/adapters.md`.
+### When a capability is missing
+
+| Missing | Substitute | Cost |
+|---|---|---|
+| (a) files (pure chat, no tools) | the user keeps the files: the agent prints "save this to memory/…" blocks; at the start of a session the user pastes the index + memo; or connect a notes/drive connector | manual copy steps |
+| (b) separate context | open a second chat window per job and paste the brief; or call the model once per job through an API/script with the workroom files as input and save only its summary | slower, the user carries the brief |
+| (c) length signal / scheduler | count turns (refresh the memo every ~20 turns and at each checkpoint); a calendar reminder for the weekly pass; run the scan before each commit (git hook) | relies on discipline |
+
+### Two connection layers
+
+The repository keeps the principles apart from the plumbing.
+
+**Claude Code layer** (ships ready in this repo)
+
+| Principle | Claude Code |
+|---|---|
+| (b) worker per job | desktop: `start_session` side session in the workroom folder · CLI: a new `claude` run / `claude -p` there |
+| bulk reading out of main | the Agent tool inside the worker |
+| always-on rules | `~/.claude/CLAUDE.md` (marked block) |
+| facts & decisions | the auto-memory folder + `MEMORY.md` index |
+| (c) note weight | `PostToolUse` hook + `note-weight-scan.js` |
+| (c) handoff | `PreCompact` / `PostCompact` / `SessionStart(compact)` / `Stop` hooks |
+| archive workers | archive the session |
+
+**Other environments layer** (general guidance — other coding agents, your own chat app, plain chat)
+
+| Principle | General form |
+|---|---|
+| (b) worker per job | the agent's sub-agent / a new thread opened in the room folder / a separate API conversation whose system prompt is the room's rules + recent list |
+| bulk reading out of main | a sub-agent, or a separate summarizing call |
+| always-on rules | `AGENTS.md`, the tool's rules file, or the system prompt — same markers |
+| facts & decisions | a `memory/` folder of one-fact markdown files + `INDEX.md` |
+| (c) note weight | run `note-weight-scan.js` (or its logic) on a schedule, pre-commit, or after each write |
+| (c) handoff | your summarizer writes the memo first and puts its path on line 1 of the summary; or core rule 7 by hand |
+| external tool / other AI | its own workroom + worker (see point 5 above) |
+
+Step-by-step: `procedures/adapters.md`.
 
 ## 4. Memory in three layers
 
@@ -70,7 +107,7 @@ Details for each column: `procedures/adapters.md`.
 |---|---|---|---|---|
 | Facts & decisions | who the user is, rules they set, decisions with their reason | memory files (one fact each) + index | a decision or correction happens | every session (index), details on demand |
 | Working memory | what was done in a topic, results, what is open | the workroom's list (and result files) | a job ends — one line per job | a worker starts a job in that room |
-| Current state | open workers, questions awaiting the user, recent flow, what to read first | the handoff memo (≤10 KB) | before compaction (hook) + when the thread gets long (nudge) | right after compaction, or when a new main thread starts |
+| Current state | open workers, questions awaiting the user, recent flow, what to read first | the handoff memo (≤10 KB) + past copies | every checkpoint (job finished, decision made), before compaction (hook), when the thread gets long (nudge) | when asked about the past, when a new topic may touch a waiting decision, right after compaction, by the periodic mining pass |
 
 The chat is never treated as memory. If something matters after this turn, it goes to one of the three.
 
@@ -112,6 +149,13 @@ The main thread will be compacted. What must survive is the *current state*, not
 - `SessionStart(compact)`: inject "read the memo before answering" + the memo itself.
 - Only the registered **main** thread is affected (by desktop host session id, or by working folder). Workers are untouched.
 
+**Active use (0.2).** The memo is live memory, not only a compaction safety net — memory that is never re-read becomes a warehouse:
+
+- "Where were we / what's left?" → read the memo (and past copies) before answering, never from the conversation's impression.
+- A new topic that touches a waiting decision or an open worker → say so first, in one line.
+- Update at every natural checkpoint (a worker reported, a decision was made), not only when the hook asks.
+- A periodic pass (morning routine or weekly) mines past copies in `archive/`: unfinished decisions → today's to-dos, moments → the moments file, facts that never reached memory → memory. Mined copies are listed in `archive/.mined`.
+
 ## 8. Root fix first, then backfill
 
 When a new *kind* of thing appears (a research result type, a candidate part, a check finding), the first question is **"where will this be used?"** — before making or storing it.
@@ -151,9 +195,17 @@ New rules arrive from use. Each one is sorted before it is written:
 | Where it goes | core block / procedure / template / hook default | local config, user's `CLAUDE.md`, memory |
 | Versioning | semver bump + `CHANGELOG.md` | none |
 
-A universal rule that changes the core block bumps the minor version; the installed block is replaced between markers after showing the diff and getting consent. Details: `procedures/update.md`.
+**Version numbers** (`MAJOR.MINOR.PATCH`):
 
-## 12. What 0.1 includes / leaves out
+| Change | Bump | Example |
+|---|---|---|
+| A principle, procedure, template, hook feature or config key is added or changed in meaning | **minor** (0.1.0 → 0.2.0) | handoff memo becomes live memory |
+| Wording, typo, clearer example, hook bug fix — same meaning | **patch** (0.2.0 → 0.2.1) | |
+| A config key is removed/renamed, or files move so an existing install breaks | **major** | |
+
+The installed block is replaced between markers after showing the difference and getting consent. Details: `procedures/update.md`.
+
+## 12. What 0.1–0.2 include / leave out
 
 **Includes**: `SKILL.md`, `core-rules.md`, procedures (install, workroom, delegate, split-note, handoff, backfill, records, update, adapters, moments), templates (workroom rules/list/form/open items, handoff memo, job brief), three hooks + shared config loader + settings snippet, `config.example.jsonc`, `tutorial.md`, READMEs (en/ko), MIT license, changelog.
 
@@ -164,6 +216,8 @@ A universal rule that changes the core block bumps the minor version; the instal
 - "Numbered series where only the latest file is hot" rule (too project-specific).
 - Hook ports for other agents.
 - Localized templates (the agent translates on creation).
+
+**0.2 adds**: the handoff memo as live memory (core rule 7, `procedures/handoff.md`, tutorial step 6, mining of past copies); the "why it works with any AI" argument with the two connection layers (§3, READMEs, `procedures/adapters.md`); version-number rules (§11, `CHANGELOG.md`).
 
 **Optional module**: *worth-recording moments* — generalized from a build-in-public habit: when a moment worth telling appears (a new mechanism, a mistake and its fix, a changed mind, a visible number), the agent flags it in one line and appends it to a configured file. Off by default (`moments.enabled`).
 

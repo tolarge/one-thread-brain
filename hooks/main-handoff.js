@@ -105,6 +105,7 @@ function sessionStart(input) {
     '[one-thread-brain handoff] The conversation was just compacted. Before answering the user, align with the current state in the handoff memo below (open workers, decisions awaiting the user, recent flow).',
     `- Source: ${MEMO} (copy below). If sections 1–5 are older than the auto section, refresh them this turn.`,
     '- The worker list in the memo is from before compaction; check live status once (Claude Code desktop: list_sessions {"linked": true}).',
+    '- Keep using it after this turn: answer "where were we?" from the memo (and archive/ copies), flag new topics that touch a waiting decision, update it at each checkpoint.',
     '',
     memo || '(the handoff memo is empty)',
   ].join('\n');

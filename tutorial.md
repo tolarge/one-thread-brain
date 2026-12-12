@@ -48,11 +48,20 @@ When the report returns, show the user:
 
 Run `node <SKILL_DIR>/hooks/main-handoff.js register` (or explain the manual version). Show the memo's five sections in one line each, and say what happens when the chat gets long: the memo is saved automatically before the chat is compressed, and read first right after.
 
+Then say it is more than a safety net, in three plain lines:
+
+- Ask me "where were we?" any time — I check the memo before answering, not my impression.
+- When you bring up something new that connects to a decision we left open, I'll point it out first.
+- Old copies of the memo get read again regularly: unfinished decisions come back as to-dos.
+
+Try it once: ask the user to ask "what's still open?" and answer from the memo.
+
 ## 7. "From now on, just keep talking here."
 
 Close with three lines:
 
 - Keep talking in this one conversation; I'll hand work to helpers.
+- Ask "where were we?" whenever — I'll answer from the memo, not from guesswork.
 - New recurring topic → I'll suggest a workroom.
 - Notes too big, records scattered, old material unused → I'll tell you and tidy them.
 

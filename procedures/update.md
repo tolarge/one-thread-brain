@@ -15,10 +15,10 @@ If a rule is mixed, split it: the principle goes to the skill, the specifics to 
 ## Universal change (in the skill repository)
 
 1. Edit the right file. Keep the core block ≈ 10 lines — merge rather than add.
-2. Version (semver):
-   - patch — wording, typo, bug fix in a hook
-   - minor — new procedure, new config key (with default), changed core block text
-   - major — breaking config change, removed feature
+2. Version (`MAJOR.MINOR.PATCH`):
+   - minor (second digit) — a principle, procedure, template, hook feature or config key is added or changes meaning; any change to the core block's rules
+   - patch (third digit) — wording, typo, clearer example, hook bug fix; same meaning
+   - major (first digit) — an existing install would break (config key removed/renamed, files moved)
 3. Update the version in `core-rules.md` markers (if the block changed) and add a `CHANGELOG.md` entry: what changed, why (one line, anonymized), migration if any.
 4. Run the privacy check (below) and commit.
 

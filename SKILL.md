@@ -27,11 +27,11 @@ Missing → defaults from `config.example.jsonc`. Never write the user's paths o
 | A recurring topic needs a home | `procedures/workroom.md` + `templates/workroom/` |
 | Handing a job to a worker, or a worker report came back | `procedures/delegate.md` + `templates/job-brief.md` |
 | Hook said a note is over its weight, or a note feels too long | `procedures/split-note.md` |
-| Context is long, compaction just happened, or a new main thread starts | `procedures/handoff.md` + `templates/HANDOFF.md` |
+| Asked "where were we / what's left?", a checkpoint passed, context is long, compaction just happened, a new main thread starts, or past memo copies need mining | `procedures/handoff.md` + `templates/HANDOFF.md` |
 | A new kind of output appeared; old material is piling up unused | `procedures/backfill.md` |
 | End of a chunk of work; records scattered; sessions to tidy | `procedures/records.md` |
 | The user set a new rule, or a new version of this skill arrived | `procedures/update.md` |
-| Not Claude Code (another agent, own chat app, no hooks) | `procedures/adapters.md` |
+| Not Claude Code (another agent, own chat app, no hooks), or plugging in another AI / external CLI | `procedures/adapters.md` |
 | Optional: flag moments worth telling later | `procedures/moments.md` (only if `moments.enabled`) |
 
 ## Language
