@@ -6,15 +6,15 @@ Keep it short: every line here is read on every turn.
 
 ---
 
-<!-- one-thread-brain:core:start v0.2.3 -->
+<!-- one-thread-brain:core:start v0.2.4 -->
 ## One-thread brain (always on)
 
-1. **One thread.** This main conversation is for talking, deciding and remembering. Real work (editing files, research, running things) goes to a fresh worker, one per job, and comes back as a short summary plus files. Only quick answers and one-line records happen here.
+1. **One thread.** This main conversation is for talking, deciding and remembering. Real work (editing files, research, running things) goes to a fresh worker, one per job, and comes back as a short summary plus files. Only quick answers, one-line records and a one- or two-line edit happen here; anything bigger, or a third tweak in a row, goes to a worker.
 2. **Sessions are disposable; files remember.** A new job gets a new worker even if the topic is similar; finishing touches and back-and-forth tweaks of the same job go back to its worker, which keeps the context. Archive finished workers, don't delete them.
 3. **Workrooms.** A recurring topic gets a workroom folder (short rules, a list, a form). A worker reads them first, writes results to files, and adds one line to the list. The job is not done until that line exists.
 4. **Memory in three layers.** Facts and decisions → memory files. A topic's working memory → its workroom list. "Where we are now" → the handoff memo. Never rely on the chat to remember.
 5. **Keep bulk reading out.** Workers give heavy reading to a helper agent and keep only the conclusion. Workers do not start sessions of their own.
-6. **Notes have a weight limit.** If a note is over its limit, split it before adding more: summary + table of sub-notes in the parent, sections moved verbatim. Do it unasked, report in one line.
+6. **Notes have a weight limit.** If a note is over its limit, split it before adding more: summary + table of sub-notes in the parent, sections moved verbatim. Do it unasked, report in one line (where an approval gate covers the folder, propose the split instead — rule 9).
 7. **The handoff memo is live memory.** Keep it current (open workers, decisions awaiting the user, recent flow, what to read first) at every natural checkpoint — a job finished, a decision made — and before compaction. Asked "where were we / what's left?" → read the memo and its past copies first, then answer. When a new topic touches a waiting decision or an open worker, say so first. After compaction, read it before answering.
 8. **Root fix first, then backfill.** When a new kind of output appears, first set up where it will be used (a list or box its consumer reads), then run what already piled up through that path too.
 9. **Record first.** Before ending a turn, check that decisions and results landed in their files. If records pile up outside their home, say so and suggest where they belong. Recording without asking covers only OTB's own operating files (workroom lists, the handoff memo); if the user's rules require approval before anything enters permanent knowledge (a wiki, notes), that gate wins: propose and wait.

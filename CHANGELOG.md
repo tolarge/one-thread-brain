@@ -9,6 +9,16 @@ All notable changes.
 
 Details: `procedures/update.md`.
 
+## 0.2.4 — 2026-12-13 — a clean start for a trial
+
+From the third outside review (the same agent, verdict now "mostly sufficient"), which left four small points. Same meaning as 0.2.3 — the rules now say in the core block what the procedures already said.
+
+- **Core rule 6 vs rule 9.** Rule 6 ("split a heavy note unasked") now says that where an approval gate covers the folder, the split is proposed instead (rule 9).
+- **The one- or two-line exception is in core rule 1.** It lived only in `procedures/delegate.md`, which isn't read every turn. Rule 1 now says main may make a one- or two-line edit itself; anything bigger, or a third tweak in a row, goes to a worker.
+- **"Weaker than hooks" applies to every tool.** In the quick-start table (`procedures/adapters.md`) the note sat only in the Gemini CLI row; it is now a common note under the table.
+- **Antigravity sub-agents can take follow-ups.** Reported by a Gemini agent, not tested by us: within one main conversation the same sub-agent stays available and can be messaged again (it sent one browser worker three messages in a row). It is still not a separate session you can open. `procedures/adapters.md` (worker note, Antigravity row), `procedures/delegate.md`.
+- Core block marker → `v0.2.4` (rules 1 and 6). An update replaces only the text between the markers. Hooks unchanged.
+
 ## 0.2.3 — 2026-12-13 — living next to your own rules
 
 From the second outside review (the same agent, verdict moved from "don't install" to "trial only"), which raised four points.

@@ -25,7 +25,7 @@ Some tools only offer one-shot workers: an invisible sub-agent or a single CLI c
 - A one- or two-line edit (a number, a color, a word) on something a worker just finished — main may make it itself, then record it as usual.
 - Anything bigger, or a third tweak in a row on the same thing → a new worker, briefed with the current state and the list of tweaks so far.
 
-Where workers can be resumed (Claude Code side sessions, a second chat window), send tweaks to the worker instead.
+Where workers can be resumed (Claude Code side sessions, a second chat window, and reportedly Antigravity's sub-agents within one main conversation), send tweaks to the worker instead.
 
 ## The brief
 
