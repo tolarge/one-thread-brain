@@ -1,0 +1,59 @@
+// one-thread-brain — local settings (example)
+// Copy to ~/.claude/one-thread-brain.local.jsonc   (or ~/.one-thread-brain/config.jsonc)
+// This file is YOURS: real paths, your workrooms, your limits. It never goes into the skill repository.
+// Comments and trailing commas are allowed. Anything left out falls back to the defaults shown here.
+// You may write comments, names and labels in your own language.
+{
+  // The language you want to be spoken to and have workroom files written in ("" = follow the conversation).
+  "language": "",
+
+  // Default parent folder for new workrooms.
+  "workroomsDir": "~/one-thread-brain/workrooms",
+
+  // Registered workrooms. Each one's list file is watched as a hot file (20 KB).
+  "workrooms": [
+    // { "name": "tool-research", "path": "~/one-thread-brain/workrooms/tool-research", "purpose": "should we adopt this tool?", "list": "LIST.md" }
+  ],
+
+  "handoff": {
+    "enabled": true,
+    "dir": "~/one-thread-brain/handoff", // HANDOFF.md, main-session.txt, archive/
+    "memoFile": "HANDOFF.md",
+    "mainListFile": "main-session.txt",
+    "archiveDir": "archive",
+    "memoLimitKB": 10,
+    "autoLimitKB": 4.5,
+    "keepArchives": 20,
+    "nudgeMinTokens": 150000, // ask for a memo refresh once past this…
+    "nudgeEveryTokens": 120000 // …and again every this many more
+  },
+
+  "noteWeight": {
+    "enabled": true,
+    // Folders of notes to watch (a notes vault, a docs folder …).
+    "roots": [
+      // { "path": "~/notes", "name": "notes" }
+    ],
+    // Ordered rules, paths relative to the root; first match wins. "skip" = never watched.
+    "rules": [
+      { "match": "raw/**", "kind": "skip" },
+      { "match": "**/archive/**", "kind": "skip" },
+      { "match": "**/skills/**", "kind": "skip" },
+      { "match": "**/SKILL.md", "kind": "skip" },
+      { "match": "**/{CLAUDE,AGENTS,GEMINI}.md", "kind": "rules", "limitKB": 40, "label": "rules file" },
+      // hot = read on every job (status notes, indexes you read each time)
+      // { "match": "status/**", "kind": "hot", "limitKB": 20, "label": "status note" },
+      { "match": "**/log.md", "kind": "log", "limitKB": 300, "label": "running log (this month)" },
+      { "match": "**/*.md", "kind": "normal", "limitKB": 40, "label": "note" }
+    ],
+    "workroomListGlobs": ["LIST*.md"],
+    "workroomListLimitKB": 20,
+    "logMonthHeading": "## [{YYYY}-{MM}-", // how a new month starts in your running log
+    "remindGrowth": 0.25,
+    "skipDirs": [".git", ".claude", ".obsidian", ".trash", "node_modules"],
+    "stateDir": "~/one-thread-brain/state/note-weight"
+  },
+
+  // Optional: flag moments worth telling later (dev diary, build in public).
+  "moments": { "enabled": false, "file": "" }
+}

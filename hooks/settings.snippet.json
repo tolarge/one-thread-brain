@@ -1,0 +1,42 @@
+{
+  "_comment": "Merge into the \"hooks\" section of ~/.claude/settings.json. Replace <SKILL_DIR> with the absolute path of the skill folder (forward slashes). Keep existing hooks; only add these entries.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "node \"<SKILL_DIR>/hooks/note-weight-warn.js\"", "timeout": 10 }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"<SKILL_DIR>/hooks/main-handoff.js\" precompact", "timeout": 20 }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"<SKILL_DIR>/hooks/main-handoff.js\" postcompact", "timeout": 20 }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          { "type": "command", "command": "node \"<SKILL_DIR>/hooks/main-handoff.js\" sessionstart", "timeout": 20 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"<SKILL_DIR>/hooks/main-handoff.js\" stop", "timeout": 20 }
+        ]
+      }
+    ]
+  }
+}
