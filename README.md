@@ -118,12 +118,12 @@ A second brain is the **record**: what you keep — notes, decisions, a status f
 | A live status file (e.g. `STATE.md`) | handoff memo | Don't add `HANDOFF.md`. Tell the agent "our handoff memo is `STATE.md`". With hooks: set `handoff.dir` to that file's folder and `handoff.memoFile` to `"STATE.md"`. The hook writes only inside its own marked block at the end and leaves the rest alone; it also keeps `main-session.txt` and `archive/` in that folder (git-ignore them if the folder is published). Raise `memoLimitKB` if your file is bigger. |
 | A rules file (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`) | core block | Put the block into that file between its markers — or only the lines you don't already have. Updates replace only the text between the markers. |
 | Per-document size or line limits, a lint skill | note-weight limit + scan | Keep yours. Set `noteWeight.enabled` to `false`. If your lint only warns, keep rule 6's habit: split heavy notes word-for-word. |
-| Your wiki / notes of facts and decisions | the records (facts & decisions layer) | Point rule 4 at it. OTB reads and writes there; it doesn't start a second store. |
+| Your wiki / notes of facts and decisions | the records (facts & decisions layer) | Point rule 4 at it. OTB reads and writes there; it doesn't start a second store. If your rules say nothing enters the wiki until you approve it, that gate wins: OTB records on its own only in its operating files (workroom lists, handoff memo) and proposes everything else for your yes (rule 9). |
 | Project folders with their own rules and log | workrooms | Such a folder already is a workroom; add a list file only if it has none. |
 
 **What OTB adds on top** — the part a file-by-file comparison misses
 
-- **Main only judges.** Real work goes to a fresh worker per job, so the conversation that holds your context stays light instead of filling up and getting compacted away.
+- **Main only judges.** Real work goes to a fresh worker per job, so the conversation that holds your context fills up much more slowly. It still gets heavy over a long run; the handoff memo and the compaction hooks are there for that moment, so what matters survives it.
 - **Results land where they are used.** Each job ends with a line in its workroom list and files in the room, not in a chat that scrolls away.
 - **The status file is live.** It is read before answering "where were we?", updated at every checkpoint, and its past copies are mined so open decisions come back as to-dos.
 - **The record stays readable.** Bulk reading happens outside main; notes over their limit are split word-for-word before they stop being read.
@@ -153,7 +153,7 @@ No. Claude Code gets the most automation (side sessions, hooks). Anywhere you ca
 Everything still works; you refresh the handoff memo yourself (the agent reminds you), and you run the note-weight scan when you like.
 
 **How is this different from the built-in memory?**
-Built-in memory keeps facts. This adds two more layers — a list per recurring topic, and a "where are we now" memo — plus the habit of sending work to fresh workers so the main thread stays light.
+Built-in memory keeps facts. This adds two more layers — a list per recurring topic, and a "where are we now" memo — plus the habit of sending work to fresh workers so the main thread gets heavy much more slowly (and the memo covers it when it does).
 
 **Will it change my files without asking?**
 No. Every change to your rules file, settings or folders is shown first and needs your yes.

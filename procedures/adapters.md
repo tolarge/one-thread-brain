@@ -43,10 +43,12 @@ Antigravity, Codex, Gemini CLI and similar agent tools can run OTB; what changes
 
 **Workers = the tool's internal sub-agents.** In a tool that can start sub-agents or agents of its own (Antigravity's agents, Codex, a Gemini CLI one-shot call), an OTB worker is one of those: one job per sub-agent, brief in, short summary out. Unlike Claude Code's side sessions it is usually not a session you can open and talk to afterwards — that is fine, because continuity never lived in the session: the workroom list and the handoff memo carry it.
 
+**Short back-and-forth edits.** Iterative tweaks on one job ("4px less margin" → "now the color") go to the same worker when the tool lets you message it again. When workers are one-shot and can't be resumed, main may make a one- or two-line edit itself instead of briefing a new worker for each tweak; anything bigger gets a new worker with the current state and the tweaks so far (`delegate.md`, "When workers can't be resumed").
+
 **What needs porting: the hooks.** The shipped hooks are written for Claude Code: `main-handoff.js` listens to `PreCompact`, `PostCompact`, `SessionStart(compact)` and `Stop`; `note-weight-warn.js` listens to `PostToolUse` on the `Edit|Write` tools; both are registered in `~/.claude/settings.json`. Don't register them unchanged in another tool — its event and tool names differ. Port them:
 
 - If the tool has hook or event settings, point the same scripts' logic at its equivalent events and file-writing tool names.
-- Where there is no compaction event, a rule replaces it: put "update the handoff memo at the end of each task, and before any compress / clear" into the rules file. Core rule 7 already says this; it becomes the trigger.
+- Where there is no compaction event, a rule replaces it: put "update the handoff memo at the end of each task, and before any compress / clear" into the rules file. Core rule 7 already says this; it becomes the trigger. Be clear that this is **weaker** than the hooks: the agent can't tell when the tool will compact on its own, so whatever happened since the last update can be lost. Update often (every checkpoint, about every 20 turns), and if the tool has a compaction or context-limit event of any kind, wire it up.
 - Where there is no after-write event, run the note-weight scan on a schedule or as a git pre-commit hook.
 
 **Still works unchanged**
@@ -67,6 +69,7 @@ Antigravity, Codex, Gemini CLI and similar agent tools can run OTB; what changes
 
 - **Internal sub-agent per job** — first choice where the tool has one (see above).
 - **One-shot CLI call per job.** Most coding CLIs have a non-interactive mode (for example `gemini -p "<brief>"`, `codex exec "<brief>"`, `claude -p "<brief>"`; check your tool's help for the exact flag). Run it in the workroom folder, send the output to a file, and give main only the summary. On Windows, start it hidden so no console window pops up.
+  - **Write permission.** In non-interactive mode there is no one to click "allow", so a one-shot worker (Gemini CLI, for example) may only write files if you start it with an auto-approve / "yes to all" option. That option removes a safety check: the worker can then change any file it can reach without asking. Check your tool's help for the exact option and for ways to narrow it — limit it to the workroom folder (start it there, use the tool's sandbox or allowed-folder setting if it has one), and never use it on folders holding keys, accounts or anything you can't restore. Keep the workroom under version control so a bad write can be undone.
 - **Separate window per job.** Open a new chat, thread or agent window on the workroom folder, paste the brief (`templates/job-brief.md`), and paste back only its final summary into main.
 - **Bulk reading inside a worker.** Use the tool's own sub-agent feature if it has one; otherwise another one-shot call that returns only the conclusion.
 
@@ -78,7 +81,7 @@ Antigravity, Codex, Gemini CLI and similar agent tools can run OTB; what changes
 |---|---|---|---|
 | **Codex** (CLI / app) | `AGENTS.md` (project root, or your global one) | one non-interactive call per job (`codex exec "<brief>"` — check `codex exec --help`), run in the workroom folder, output to a file; or a sub-agent if your version offers one | rule: "update the handoff memo at the end of each task"; note-weight scan on a schedule or pre-commit |
 | **Antigravity** | the tool's rules / customization file (check its docs — it may read `GEMINI.md` or `AGENTS.md`) | one of its own agents per job, opened on the workroom folder; only the summary goes back to main | same end-of-task rule; scan on a schedule |
-| **Gemini CLI** | `GEMINI.md` (project or global — check `/memory` or the docs for the exact place) | one non-interactive call per job (`gemini -p "<brief>"` — check `gemini --help`), or a sub-agent if your version offers one | same end-of-task rule; run the memo refresh before any compress command; scan on a schedule |
+| **Gemini CLI** | `GEMINI.md` (project or global — check `/memory` or the docs for the exact place) | one non-interactive call per job (`gemini -p "<brief>"` — check `gemini --help`), or a sub-agent if your version offers one. To write files it may need an auto-approve option, which removes a safety check — keep it to the workroom folder (see "Write permission" above) | same end-of-task rule (weaker than hooks: compaction can come without warning); run the memo refresh before any compress command; scan on a schedule |
 | **Cursor** | its project rules (check the docs: a rules folder, and newer versions also read `AGENTS.md`) | a new chat or background agent per job on the workroom folder | same end-of-task rule; scan on a schedule or pre-commit |
 | **Others** | whatever file the tool reads on every turn | its sub-agent, a one-shot CLI call, or a second window | same end-of-task rule |
 

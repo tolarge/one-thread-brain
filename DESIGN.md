@@ -32,7 +32,7 @@
 
 Give anyone the effect of a "second brain" with a single ongoing conversation:
 
-- The person talks to **one main thread** forever. It never gets so full that it forgets what matters.
+- The person talks to **one main thread** for the long run. Because real work happens elsewhere, it fills up much more slowly; when it does get heavy, the handoff memo and the compaction hooks carry what matters across compaction.
 - **Work happens elsewhere** — in a fresh worker per job — and comes back as a short summary plus files.
 - **Memory lives in files**, so compaction, a new machine, or a different agent does not erase it.
 - Old records stay **understood**, not just stored: they are split before they get too heavy, indexed in lists, and pulled back into use when a new path appears.

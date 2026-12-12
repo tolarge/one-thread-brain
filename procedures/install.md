@@ -13,6 +13,7 @@ Find out and tell the user in one short paragraph:
 - Rules file: `~/.claude/CLAUDE.md` (global) — or project `CLAUDE.md` if the user wants it per project.
 - Memory: does the agent already keep memory files? (Claude Code: `~/.claude/projects/<project>/memory/`.)
 - Is the block already installed? Search the rules file for `one-thread-brain:core:start`.
+- **Conflicting rules?** Read the user's existing rules files for approval gates on permanent knowledge (e.g. "nothing goes into the wiki until I approve it", "show changes before writing notes"). If there are any, tell the user plainly: their gate wins. OTB then records without asking only in its own operating files (workroom lists, the handoff memo) and proposes everything else for approval — core rule 9 already says this. Point `handoff.dir` and workrooms at folders outside the gated area, or ask the user to exempt those operating files from the gate.
 
 ## 1. Core block (consent)
 

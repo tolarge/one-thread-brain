@@ -14,8 +14,18 @@ Everything else goes to a worker. Opening a picture just to show the user is fin
 | Situation | Where |
 |---|---|
 | Finishing touches of the same job: fix before merge, verification, a missing part of the report | the worker that did the job |
+| Back-and-forth tweaks on the same job ("4px less margin" → "now change the color" → "a bit darker") | the **same** worker each time — it keeps the context, so each tweak is one short message, not a new brief |
 | A new job, even on a similar topic | a **new** worker (in the topic's workroom if there is one) |
 | A worker got heavy | finish its job, archive it; the next job starts fresh |
+
+### When workers can't be resumed
+
+Some tools only offer one-shot workers: an invisible sub-agent or a single CLI call that ends when it returns and can't be messaged again. There, a round of tiny tweaks would mean a fresh brief each time. So:
+
+- A one- or two-line edit (a number, a color, a word) on something a worker just finished — main may make it itself, then record it as usual.
+- Anything bigger, or a third tweak in a row on the same thing → a new worker, briefed with the current state and the list of tweaks so far.
+
+Where workers can be resumed (Claude Code side sessions, a second chat window), send tweaks to the worker instead.
 
 ## The brief
 

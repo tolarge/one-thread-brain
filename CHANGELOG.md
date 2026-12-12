@@ -9,6 +9,16 @@ All notable changes.
 
 Details: `procedures/update.md`.
 
+## 0.2.3 — 2026-12-13 — living next to your own rules
+
+From the second outside review (the same agent, verdict moved from "don't install" to "trial only"), which raised four points.
+
+- **Your approval gates win.** If your rules already say nothing enters permanent knowledge (a wiki, notes) until you approve it, OTB's "record without asking" covers only its own operating files (workroom lists, the handoff memo); everything else is proposed and waits for your yes. Core rule 9, README (en, ko) second-brain table, `procedures/install.md` step 0 (check for conflicting rules at install).
+- **Short back-and-forth edits.** Iterative tweaks on one job ("4px less margin" → "now the color") go to the same worker, which keeps its context (core rule 2 widened, `procedures/delegate.md` table). Where workers are one-shot and can't be resumed, main may make a one- or two-line edit itself; anything bigger gets a new worker with the current state (`delegate.md` "When workers can't be resumed", `procedures/adapters.md`).
+- **Honest wording on main-thread weight.** The main thread doesn't stay light forever: it gets heavy much more slowly, and the handoff memo and compaction hooks are there for when it does. `DESIGN.md` §1, README (en, ko) "What OTB adds" and FAQ.
+- **Gemini CLI / one-shot worker caveats** (`procedures/adapters.md`): a non-interactive worker may need an auto-approve option to write files, which removes a safety check — keep it to the workroom folder, check your tool's help for the exact option. Replacing the compaction hooks with an "update the handoff at the end of each task" rule is weaker, because the agent can't tell when compaction will happen; update often and wire up any context-limit event the tool has.
+- Core block marker → `v0.2.3` (rules 2 and 9). An update replaces only the text between the markers. Hooks unchanged.
+
 ## 0.2.2 — 2026-12-13 — your second brain becomes OTB's memory
 
 From the first outside review (an agent judging it for someone with their own second brain: a status file, a rules file, size limits and a lint step), which compared the two file by file and read them as alternatives.
