@@ -29,7 +29,7 @@ See `../config.example.jsonc`.
 - `local_…` — Claude Code desktop host session id (env `CLAUDE_CODE_HOST_SESSION_ID`). The CLI session id changes over a long thread, so it is not used.
 - `cwd:<folder>` — CLI: any session whose working folder is this one is main. Keep main in its own folder.
 
-## Notes from the original setup
+## Design notes
 
 - Some apps protect files under `~/.claude/` from the agent's own edits, so the memo lives elsewhere by default.
 - Edits made by shell scripts are not seen by `PostToolUse` (only Edit/Write); the periodic scan covers them.

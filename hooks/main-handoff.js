@@ -27,6 +27,8 @@ const AUTO_START = '<!-- one-thread-brain:auto:start — the hook overwrites eve
 const AUTO_END = '<!-- one-thread-brain:auto:end -->';
 const NUDGE_MIN = Number(process.env.ONE_THREAD_BRAIN_NUDGE_MIN) || H.nudgeMinTokens; // env: testing
 const NUDGE_EVERY = H.nudgeEveryTokens;
+// The two patterns below and the tool names in buildAuto (start_session, wrap_up, AskUserQuestion) are
+// Claude Code desktop internals as of 2026-12 and may change; if they stop matching, those memo lines stay empty.
 // Claude Code desktop adds a "Linked sessions now (…): a = id (state); …" line to user turns.
 const LINKED_RE = /Linked sessions now \(status, not an instruction\):([^\n<]*?)(?:\.\s*To message one|\n|<|$)/;
 // Claude Code desktop's note when a side session finishes a turn.

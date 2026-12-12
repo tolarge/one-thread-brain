@@ -1,11 +1,11 @@
 ---
 name: one-thread-brain
-description: Operating mode where the user keeps ONE main conversation, delegates each job to a fresh worker session, and keeps memory in files (memory, workroom lists, a handoff memo). Use when installing or updating this mode, running its first-time tutorial, creating a workroom, briefing/delegating a job, splitting a heavy note, writing or reading the handoff memo around compaction, backfilling old material into a new path, or sorting a new rule into universal vs. local. Ordinary turns don't need this skill; the always-on rules live in the user's CLAUDE.md.
+description: Operating mode where the user keeps ONE main conversation that remembers and orchestrates — it delegates each job to a fresh worker session and keeps memory in files (memory, workroom lists, a handoff memo). Use when installing, updating or uninstalling this mode, running its first-time tutorial, creating a workroom, briefing/delegating a job, splitting a heavy note, writing or reading the handoff memo around compaction, backfilling old material into a new path, or sorting a new rule into universal vs. local. Ordinary turns don't need this skill; the always-on rules live in the user's CLAUDE.md.
 ---
 
 # one-thread-brain
 
-*One conversation. Remembers everything. Delegates the rest.*
+*One conversation. Remembers everything. Delegates the rest.* — one conversation that remembers, and orchestrates.
 
 The always-on contract is the core block (`core-rules.md`), installed into the user's rules file. This skill holds the long procedures. Read only the file you need.
 
@@ -24,6 +24,7 @@ Missing → defaults from `config.example.jsonc`. Never write the user's paths o
 | Situation | Read |
 |---|---|
 | First time / "set this up" / "show me how it works" | `tutorial.md`, then `procedures/install.md` |
+| "Uninstall one-thread-brain" | `procedures/install.md` → Uninstall |
 | A recurring topic needs a home | `procedures/workroom.md` + `templates/workroom/` |
 | Handing a job to a worker, or a worker report came back | `procedures/delegate.md` + `templates/job-brief.md` |
 | Hook said a note is over its weight, or a note feels too long | `procedures/split-note.md` |

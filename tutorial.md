@@ -58,7 +58,7 @@ Try it once: ask the user to ask "what's still open?" and answer from the memo.
 
 ## 7. "From now on, just keep talking here."
 
-Close with three lines:
+Close with four lines:
 
 - Keep talking in this one conversation; I'll hand work to helpers.
 - Ask "where were we?" whenever — I'll answer from the memo, not from guesswork.

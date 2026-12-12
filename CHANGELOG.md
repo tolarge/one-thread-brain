@@ -9,6 +9,11 @@ All notable changes.
 
 Details: `procedures/update.md`.
 
+## 0.2.1 — 2026-12-13 — one conversation that remembers, and orchestrates
+
+- README (en, ko) rewritten for first-time readers: status line, how-it-works diagram + before/after, quick start with a copy-paste command, who it's for, FAQ, update/uninstall/trouble, privacy, files (now in Korean too), feedback, not-affiliated note; "orchestrates" in the promise and the skill description. Log numbers corrected (1,370 KB → 77 KB right after rollover).
+- DESIGN: open questions limited to design questions; neutral wording. Small fixes in the tutorial, hooks README, `SKILL.md` (uninstall route) and a comment in `main-handoff.js`. Core block unchanged (stays v0.2.0).
+
 ## 0.2.0 — 2026-12-13
 
 - New principle: **the handoff memo is live memory** — answer "where were we?" from the memo and its past copies, flag new topics that touch a waiting decision, update at every checkpoint, and mine past copies regularly (unfinished decisions → to-dos, moments → moments file). Core rule 7, `procedures/handoff.md`, tutorial step 6, memo template, after-compaction hook message.

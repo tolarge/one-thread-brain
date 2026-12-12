@@ -1,6 +1,7 @@
 # one-thread-brain — Design (v0.2)
 
 > *One conversation. Remembers everything. Delegates the rest.*
+> One conversation that remembers — and orchestrates.
 
 ## 한국어 요약 (한 쪽)
 
@@ -23,7 +24,7 @@
 
 **0.1의 범위** — 규칙 · 절차 · 견본 · 훅 세 개 · 튜토리얼 · 설치 절차까지. 자동 설치 프로그램, 매주 점검 예약 자동 등록, 다른 에이전트용 훅 이식은 뒤로.
 
-**열린 질문** — 맨 아래 "Open questions"에 사용자가 정할 것을 모았다.
+**열린 질문** — 맨 아래 "Open questions"에 아직 정하지 않은 설계 질문을 모았다.
 
 ---
 
@@ -212,32 +213,32 @@ The installed block is replaced between markers after showing the difference and
 **Leaves out (later)**:
 - An installer script (0.1 installs by following `procedures/install.md` with consent at each step).
 - Automatic registration of the weekly note-weight pass (needs a scheduler; differs by app).
-- Orphan-note / broken-link checks from the original weekly pass.
-- "Numbered series where only the latest file is hot" rule (too project-specific).
+- Orphan-note / broken-link checks in the weekly pass.
+- A "numbered series where only the latest file is hot" rule (setup-specific; can be expressed with config rules).
 - Hook ports for other agents.
 - Localized templates (the agent translates on creation).
 
 **0.2 adds**: the handoff memo as live memory (core rule 7, `procedures/handoff.md`, tutorial step 6, mining of past copies); the "why it works with any AI" argument with the two connection layers (§3, READMEs, `procedures/adapters.md`); version-number rules (§11, `CHANGELOG.md`).
 
-**Optional module**: *worth-recording moments* — generalized from a build-in-public habit: when a moment worth telling appears (a new mechanism, a mistake and its fix, a changed mind, a visible number), the agent flags it in one line and appends it to a configured file. Off by default (`moments.enabled`).
+**Optional module**: *worth-recording moments* — for people who build in public or keep a dev diary: when a moment worth telling appears (a new mechanism, a mistake and its fix, a changed mind, a visible number), the agent flags it in one line and appends it to a configured file. Off by default (`moments.enabled`).
 
-## 13. Lessons behind the rules (anonymized)
+## 13. Lessons behind the rules (real numbers from the author's use)
 
 | What happened | Rule it produced |
 |---|---|
-| A running log grew to 1.4 MB; monthly rollover took the live file to 93 KB | note weight, log rollover |
+| A running log grew to 1,370 KB; monthly rollover took the live file to 77 KB | note weight, log rollover |
 | 18 heavy notes split in one pass | standard split, do it unasked |
 | Video analysis read 101 frames; 5 chosen frames gave the same answer at ~1/9 the tokens | bulk reading in a helper, keep the conclusion |
 | One worker kept receiving new jobs and became heavy and slow | one session per job, memory in files |
 | A cloud project could not see local state, so its conclusions drifted | the room lives where the work lives; files are the source of truth |
 | Building a "candidate box" and backfilling old material revived 89 candidates | root fix first, then backfill |
 
-## 14. Open questions (for the user)
+## 14. Open questions
 
-1. **Install scope** — insert the core block into the *global* rules file (every project) or let the user choose per project? (0.1 default: global, with a project-level option.)
-2. **Weekly pass** — ship a scheduler recipe per app (desktop scheduled task / cron / Windows Task Scheduler), or leave it manual in 0.1?
-3. **Moments module** — keep in the public skill (off by default) or move to the local layer only?
+Ideas and feedback welcome in Issues.
+
+1. **Install scope** — insert the core block into the *global* rules file (every project) or choose per project? (Current default: global, with a project-level option.)
+2. **Weekly pass** — ship a scheduler recipe per app (desktop scheduled task / cron / Windows Task Scheduler), or leave it manual?
+3. **Moments module** — keep it in the skill (off by default) or leave it to each user's local layer?
 4. **Handoff location** — default `~/one-thread-brain/handoff` (visible folder) vs. hidden `~/.one-thread-brain`.
-5. **Version of the rules in the block** — show the version in the user's rules file (helps updates) or keep the block clean?
-6. **Commit identity** — `gh` was not available here; set the GitHub noreply email before the first public push.
-7. **Name** — no exact match found; close neighbours exist ("OneBrain Rooms", "thread-keeper", "brain-thread", "project-brain"). Keep `one-thread-brain`?
+5. **Version in the block** — show the version in the user's rules file (helps updates) or keep the block clean?
