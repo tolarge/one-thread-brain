@@ -1,4 +1,4 @@
-# one-thread-brain
+# OTB — one-thread-brain
 
 **One conversation. Remembers everything. Delegates the rest.**
 
@@ -8,7 +8,7 @@
 
 *Early version (0.2). Used daily by its author; packaged for others since December 2026. Tested with Claude Code on Windows; macOS/Linux and other agents: should work, not yet tested — reports welcome.*
 
-A skill for AI coding agents (built for Claude Code, portable to others) that turns a single ongoing conversation into a second brain and an orchestrator:
+**one-thread-brain (OTB)** is a skill for AI coding agents (built for Claude Code, portable to others) that turns a single ongoing conversation into a second brain and an orchestrator:
 
 - You keep talking to **one main thread**. It decides, remembers and hands out the work; it doesn't do the heavy lifting.
 - Each job goes to a **fresh worker**, which reports back a short summary and leaves its results in files.

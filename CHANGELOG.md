@@ -13,6 +13,7 @@ Details: `procedures/update.md`.
 
 - README (en, ko) rewritten for first-time readers: status line, how-it-works diagram + before/after, quick start with a copy-paste command, who it's for, FAQ, update/uninstall/trouble, privacy, files (now in Korean too), feedback, not-affiliated note; "orchestrates" in the promise and the skill description. Log numbers corrected (1,370 KB → 77 KB right after rollover).
 - DESIGN: open questions limited to design questions; neutral wording. Small fixes in the tutorial, hooks README, `SKILL.md` (uninstall route) and a comment in `main-handoff.js`. Core block unchanged (stays v0.2.0).
+- Short name **OTB** in the README titles (en, ko), the first introduction and the skill description, so it can be found by that name.
 
 ## 0.2.0 — 2026-12-13
 

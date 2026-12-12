@@ -1,6 +1,6 @@
 ---
 name: one-thread-brain
-description: Operating mode where the user keeps ONE main conversation that remembers and orchestrates — it delegates each job to a fresh worker session and keeps memory in files (memory, workroom lists, a handoff memo). Use when installing, updating or uninstalling this mode, running its first-time tutorial, creating a workroom, briefing/delegating a job, splitting a heavy note, writing or reading the handoff memo around compaction, backfilling old material into a new path, or sorting a new rule into universal vs. local. Ordinary turns don't need this skill; the always-on rules live in the user's CLAUDE.md.
+description: OTB (one-thread-brain) — operating mode where the user keeps ONE main conversation that remembers and orchestrates — it delegates each job to a fresh worker session and keeps memory in files (memory, workroom lists, a handoff memo). Use when installing, updating or uninstalling this mode, running its first-time tutorial, creating a workroom, briefing/delegating a job, splitting a heavy note, writing or reading the handoff memo around compaction, backfilling old material into a new path, or sorting a new rule into universal vs. local. Ordinary turns don't need this skill; the always-on rules live in the user's CLAUDE.md.
 ---
 
 # one-thread-brain
