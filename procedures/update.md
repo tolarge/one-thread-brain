@@ -53,7 +53,7 @@ Places (`~` = the user's home folder):
 | Full backup before each update | `~/one-thread-brain/backup/<YYYY-MM-DD>-<old>-to-<new>/` (taken → add `-2`, `-3` …) |
 | Update log | `~/one-thread-brain/update-log.md` (title `# OTB update log`, newest entry on top) |
 
-**Line endings.** Run every `git` command here with `-c core.autocrlf=false`, and bring the three texts to the same line ending (LF) before comparing or merging; write the result back with the line ending the user's file had. Otherwise a one-line change looks like a whole file.
+**Line endings.** Run every `git` command here with `-c core.autocrlf=false`, and bring the three texts to the same line ending (LF) before comparing or merging; write the result back with the line ending the user's file had (a file that mixes them: keep the ending each part had — the block keeps the block's). Otherwise a one-line change looks like a whole file.
 
 **The marker's version is not the release version.** The start marker carries the version in which the block last changed (0.5.0 ships a block marked `v0.4.0`). That is normal, not a mismatch.
 
@@ -64,7 +64,7 @@ Places (`~` = the user's home folder):
 - Same version → say so in one line and stop. Installed is **newer** than the latest release (an unreleased copy) → say so and stop. Can't reach the release page → say so and stop (don't guess from tags or `main`).
 - Fetch it without changing anything yet:
   - git clone: `git -C <SKILL_DIR> fetch --tags origin`. Check: the tag exists (`git -C <SKILL_DIR> rev-parse --verify "v<new>^{commit}"`), it is on `main` (`git -C <SKILL_DIR> merge-base --is-ancestor v<new> origin/main`), and the top heading of `git -C <SKILL_DIR> show v<new>:CHANGELOG.md` starts with `## <new>`.
-  - not a git clone: download that release's source archive into a new temporary folder (outside the skill folder) and check its `CHANGELOG.md` the same way.
+  - not a git clone: download that release's source archive into a new temporary folder (outside the skill folder) and check its `CHANGELOG.md` the same way. (Whether the tag sits on `main` can't be checked here; the published release is the guarantee.)
   - Any check fails → stop and tell the user what didn't match. Install nothing.
 - **Follow the new release's procedure.** If `procedures/update.md` of `v<new>` differs from the installed one, read the new one and follow it from here.
 
@@ -76,7 +76,7 @@ Every later question (conflicts, new hooks, new keys, template news) is gathered
 
 ### 2. Back up everything
 
-Copy into the backup folder, **keeping the paths relative to the home folder** (so undo knows where each file goes back): the rules file, `~/.claude/settings.json`, the local config, the whole skill folder (with `.git` if it has one), `~/one-thread-brain/state/pristine/` and `update-log.md` if they exist. Add `restore.txt`: one line per item, `backup path → original absolute path`. Compare the copies with the originals before going on.
+Copy into the backup folder, **keeping the paths relative to the home folder** (so undo knows where each file goes back): the rules file, `~/.claude/settings.json`, the local config, the whole skill folder (with `.git` if it has one), `~/one-thread-brain/state/pristine/` and `update-log.md` if they exist. Add `restore.txt`: one line per item, `backup path → original absolute path`; items that didn't exist yet are listed as `(none) → path`, so undo removes them. A user file changed later in this update (a template part they said yes to) is copied in and listed before it is written. Compare the copies with the originals before going on.
 
 ### 3. Find the three texts
 
@@ -97,7 +97,7 @@ Work in a new temporary folder **outside the skill folder** (step 6 overwrites t
 - **The user's own files** are files the original doesn't have (untracked, or ignored by git). They stay as they are. If the new version adds a file with the same name → conflict (step 5: keep theirs under that name, or take ours and keep theirs as `<name>.mine`).
 - A file the new version deletes but the user edited, or one the user deleted but the new version changed → conflict.
 
-**c. Hook entries** in `~/.claude/settings.json` that point to `<SKILL_DIR>/hooks/`. An entry is identified by **event + matcher + script name**; its values are `timeout` and the rest of `command`. Original = `hooks/settings.snippet.json` of the installed version, new = of the new version (`<SKILL_DIR>` filled in both), user = the entries now. Apply the table per value: OTB-only change → write the new value; user-only change → keep; both changed → conflict (step 5). A new entry → offer to add. An entry OTB removed that the user didn't touch → offer to remove. Every other hook in the file is the user's: untouched.
+**c. Hook entries** in `~/.claude/settings.json` that point to `<SKILL_DIR>/hooks/`. An entry is identified by **event + matcher + script name + its arguments** (`main-handoff.js` runs under several events with different arguments); its values are `timeout` and anything else in the entry. Original = `hooks/settings.snippet.json` of the installed version, new = of the new version (`<SKILL_DIR>` filled in both), user = the entries now. Apply the table per value: OTB-only change → write the new value; user-only change → keep; both changed → conflict (step 5). A new entry → offer to add. An entry OTB removed that the user didn't touch → offer to remove. Every other hook in the file is the user's: untouched.
 
 **d. Local config:** the user's values are always kept. New keys → show them with their defaults and offer to add them; put each new key, with the comment line that belongs to it in `config.example.jsonc`, at the same place as in the example (or at the end of its section). A key the new version no longer reads → tell the user; remove only on yes.
 
@@ -140,8 +140,8 @@ Screen:
 >
 > Everything is backed up, so any choice can be undone.
 
-- Option 1's text: the new version with what the user **added** put back in; if the user **rewrote** the line rather than adding to it, option 1 is the new text followed by the user's text — show it exactly.
-- **Not contradicting** → put "(recommended)" after option 1, with one line why ("they talk about different things, so both can hold").
+- Option 1's text: the new version with what the user **added** put back in, at the same place they put it (after the same sentence, or at the end). If the user **rewrote** part of the line instead of adding, option 1 is the new line followed by the user's changed sentence as a whole sentence (not a fragment, not the line twice). Show the exact text.
+- **Not contradicting**, and option 1's result clashes with no other rule → put "(recommended)" after option 1, with one line why ("they talk about different things, so both can hold"). It clashes with another rule (even one the user's edit already clashed with) → no recommendation; name that rule.
 - **Contradicting** → no recommendation. Give each option its reason, and say plainly at option 1: "these two say opposite things — keeping both would leave two rules that clash, and I couldn't tell which to follow."
 - **A single value** (a hook timeout, a number) → only options 2 and 3, no recommendation.
 
@@ -153,7 +153,7 @@ Write exactly what the user chose. If they write their own wording instead, use 
 - Not a git clone: make the folder match the new archive — add and replace its files, delete files the new version deleted (unless step 5 kept them) — then write the merged files back. The user's own files stay.
 - Core block: replace the text between the markers with the merged block; the start marker gets the new block's version.
 - Hooks, config, template parts: write only what was agreed.
-- Check: `settings.json` parses (`JSON.parse`); the local config parses as JSONC (`node -e "require('<SKILL_DIR>/hooks/lib/config.js').load()"` runs without error); the rules file has exactly one start and one end marker; no conflict markers are left in any written file.
+- Check: `settings.json` parses (`JSON.parse`); the local config parses as JSONC (`ONE_THREAD_BRAIN_CONFIG=<local config path> node -e "console.log(require('<SKILL_DIR>/hooks/lib/config.js').load()._source)"` prints that path — without the variable it reads the default location, which may be another file); the rules file has exactly one start and one end marker; no conflict markers are left in any written file.
 
 ### 7. Save the new original, write the log, report
 
@@ -172,11 +172,13 @@ Write exactly what the user chose. If they write their own wording instead, use 
 - Undo: say "undo the OTB update"
 ```
 
-- Report in two or three lines: how many places updated, kept, chosen; where the backup is; the undo line. Then anything new to turn on (new optional hooks, new keys).
+- Report in two or three lines: how many places updated, kept, chosen; where the backup is; the undo line. Then anything new to turn on (new optional hooks, new keys), and that new hooks and rules take full effect in a new session.
+- A template part the user declined is logged under "Not taken" and not offered again; the next update compares against this version.
+- Delete the temporary folder.
 
 ### Undo
 
-"Undo the OTB update" (any language): take the newest backup in the log, show its date and versions, and on yes copy every item back as listed in its `restore.txt` (for a git clone the backed-up skill folder, `.git` included, replaces the current one). Add an "Undone" entry to the log.
+"Undo the OTB update" (any language): take the newest backup in the log, show its date and versions, and on yes put every item back as listed in its `restore.txt`: a folder is **replaced** (delete it, then copy the backup's — for a git clone `.git` included), a file is copied over, a `(none)` item is deleted — except `update-log.md`, which always stays. Add an "Undone" entry to the log.
 
 ### Installs from 0.4.1 and earlier
 
