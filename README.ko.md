@@ -4,6 +4,8 @@
 
 *기억하고, 지휘하는 대화 하나 — One conversation that remembers — and orchestrates.*
 
+**채팅창은 오직 하나. 세컨드 브레인도, 오케스트레이션도, 누구나.** 설치는 한 문장, 업데이트는 한마디("OTB 업데이트 해줘").
+
 [English README](README.md)
 
 *초기 판(0.3)입니다. 만든 사람이 매일 쓰는 방식을 2026년 12월에 남도 쓸 수 있게 묶었습니다. Windows의 Claude Code에서 시험했고, macOS · Linux · 다른 에이전트는 될 것으로 보지만 아직 시험 전입니다 — 써 보고 알려 주시면 반영합니다.*

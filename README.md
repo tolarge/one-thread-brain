@@ -4,6 +4,8 @@
 
 *One conversation that remembers — and orchestrates.*
 
+**Just one chat window. A second brain and orchestration — for anyone.** Install with one sentence; update with one word: "update OTB".
+
 [한국어 README](README.ko.md)
 
 *Early version (0.3). Used daily by its author; packaged for others since December 2026. Tested with Claude Code on Windows; macOS/Linux and other agents: should work, not yet tested — reports welcome.*
