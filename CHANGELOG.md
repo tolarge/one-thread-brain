@@ -9,6 +9,28 @@ All notable changes.
 
 Details: `procedures/update.md`.
 
+## 0.5.0 — 2026-12-15 — updates keep your edits
+
+**What gets better**
+
+| Before | Now |
+|---|---|
+| "Update OTB" replaced the whole core block. A line you had changed inside it was gone, without a word. | It compares three texts — OTB's original, yours, the new one. Lines only we changed are updated, lines only you changed are kept, and where both changed the same line it **stops and shows you both**: you choose. Nothing is re-added or blended on its own. |
+| Your edits inside the skill folder stopped the update ("move them out first"). | They're kept the same way, file by file. |
+| An update took whatever was newest on `main`, even work not released yet. A tag pushed early could trigger the notice. | Only a **published release** counts — for the notice and for the update. It checks the tag exists, sits on `main`, and matches the changelog before installing. |
+| No backup, no record, no way back. | Everything is **backed up first** (rules file, settings, config, skill folder). An update log says what was updated, what was kept, what you chose, and how to undo. **"Undo the OTB update"** puts it all back. |
+
+**Changes**
+
+- `procedures/update.md`: "Applying a new skill version" rewritten — notice only, update on request; step 0 checks a published release (API `releases/latest`, tag on `main`, changelog heading); full backup; three-way merge with `git merge-file` for the core block, edited skill files and hook entries; config keeps the user's values; template changes only announced; conflicts asked one at a time, with a rule for when the two edits **contradict** (no recommendation then, and a warning that keeping both leaves two clashing rules) and when they don't ("keep both" recommended with a reason); write and check; save the new original; update log; undo. "Keep your own changes outside" stays as the easiest path.
+- New local folders (outside the skill folder): `~/one-thread-brain/state/pristine/` (the original as shipped), `~/one-thread-brain/backup/`, `~/one-thread-brain/update-log.md`.
+- `procedures/install.md`: install the latest release tag, not `main`; save the original after inserting the block; settings backup goes to the backup folder.
+- `hooks/update-check.js`: reads the latest published release instead of tags (`ONE_THREAD_BRAIN_API_BASE` is for tests only).
+- `tutorial.md` step 6b, README (en, ko) table row and Update lines, `SKILL.md` ("undo the OTB update"), `hooks/README.md`. New `FEATURES.md`: what you can say and what happens.
+- Core block unchanged (stays `v0.4.0`).
+- **Agents updating from 0.4.1 or earlier:** the installed `procedures/update.md` is the old one (it pulls `main` and replaces the whole block). Do not follow it. Before changing anything, read the new procedure from the release (`git -C <SKILL_DIR> show v0.5.0:procedures/update.md`, or the release page) and follow that instead.
+- Migration: say "update OTB". Installs from 0.4.1 and earlier have no saved original yet; the update uses the version on your block's start marker (or the installed release) as the original, and asks about every differing line only if that can't be found.
+
 ## 0.4.1 — 2026-12-15 — desktop app and terminal, told apart
 
 **What gets better**

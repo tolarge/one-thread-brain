@@ -55,6 +55,7 @@ flowchart LR
 | A worker built something new but forgot labels, where it would be used, or the things that already existed — you had to point it out. | Every brief ends with a **`check:` line** after a seven-point checklist; an optional hook stops a brief once without it. |
 | Reports came back as a path and a session number. | Results are checked **with your eyes before they reach you**: plain names first, files opened for you, **decisions** (need your answer) apart from **notices** (already done). |
 | Updating meant pulling the folder yourself. | Say **"update OTB"** — it tells you what gets better, and updates on your yes. |
+| *0.5:* An update could overwrite lines you had changed in OTB's own text. | **Your edits are kept.** It backs everything up first, keeps the lines you changed, and where one meets a change of ours it shows you both and you choose. "Undo the OTB update" puts it all back. |
 | *0.4:* A worker waited for your yes, and you didn't know which of many windows was asking. | Main **opens that worker's window in front of you** and says in one line what to answer there (where your app can open windows; on by default, `openWaitingWorker` turns it off). |
 
 Full list: [`CHANGELOG.md`](CHANGELOG.md).
@@ -187,8 +188,8 @@ Tested on Windows. The hooks use only Node's built-in `fs`, `os`, `path` and han
 
 ## Update, uninstall, trouble
 
-- **Update:** just say **"update OTB"** (or "update one-thread-brain"). It compares your version with the latest, tells you in plain words what gets better, and on your yes fetches it and replaces only the text between the `one-thread-brain:core` markers in your rules file; your config, workrooms and memo are never touched. Optional: turn on `updateCheck.enabled` to get a one-line notice when a new version is out (checked at most once a day). Coming from 0.2.x, whose update steps assume the files are already there: the first time, say "pull the latest one-thread-brain and update OTB". See [`procedures/update.md`](procedures/update.md) and [`CHANGELOG.md`](CHANGELOG.md).
-- **Make it yours:** the rules are plain text, so ask your agent to change how OTB works for you. Your own rules go in your rules file **outside** the `one-thread-brain:core` markers, and your settings in the local config — an update replaces the text inside the markers and the skill folder, never those.
+- **Update:** just say **"update OTB"** (or "update one-thread-brain"). It compares your version with the latest, tells you in plain words what gets better, and on your yes backs everything up and installs that published release: lines you changed yourself are kept, and where one meets a change of ours it shows you both and you choose. Your config, workrooms and memo are never touched. "Undo the OTB update" puts everything back. Optional: turn on `updateCheck.enabled` to get a one-line notice when a new version is out (checked at most once a day). Coming from 0.2.x, whose update steps assume the files are already there: the first time, say "pull the latest one-thread-brain and update OTB". See [`procedures/update.md`](procedures/update.md) and [`CHANGELOG.md`](CHANGELOG.md).
+- **Make it yours:** the rules are plain text, so ask your agent to change how OTB works for you. Your own rules go in your rules file **outside** the `one-thread-brain:core` markers, and your settings in the local config — an update never even has to ask about those. Edits inside the markers or the skill folder are kept too, but may cost a question when we change the same line.
 - **Uninstall:** say "uninstall one-thread-brain", or by hand: remove the block between the markers, remove the hook entries pointing to this folder, delete the local config. Your workrooms and memos stay — they are your records. See [`procedures/install.md`](procedures/install.md#uninstall).
 - **Something went wrong:** hooks silent → check `node --version` and that the hook paths in `settings.json` point to this folder; memo not read after compaction → run `node hooks/main-handoff.js register` once from your main conversation. Still stuck → [open an issue](https://github.com/tolarge/one-thread-brain/issues).
 
@@ -213,6 +214,7 @@ templates/            workroom (rules, list, form, open items) · handoff memo �
 hooks/                note-weight-warn · note-weight-scan · main-handoff · brief-checklist · update-check · settings snippet
 config.example.jsonc  local settings example
 DESIGN.md             design notes
+FEATURES.md           what you can say, and what happens
 ```
 
 ## Language

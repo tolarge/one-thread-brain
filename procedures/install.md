@@ -13,6 +13,7 @@ Find out and tell the user in one short paragraph:
 - Rules file: `~/.claude/CLAUDE.md` (global) — or project `CLAUDE.md` if the user wants it per project.
 - Memory: does the agent already keep memory files? (Claude Code: `~/.claude/projects/<project>/memory/`.)
 - Is the block already installed? Search the rules file for `one-thread-brain:core:start`.
+- Which version is this? Install only a published release: if the skill folder is a git clone, switch it to the latest release tag (`git -C <SKILL_DIR> fetch --tags` then `git -C <SKILL_DIR> checkout --detach v<latest>`, latest = the `tag_name` of the repository's latest release) — a fresh clone sits on `main`, which may be ahead of the release.
 - **Conflicting rules?** Read the user's existing rules files for approval gates on permanent knowledge (e.g. "nothing goes into the wiki until I approve it", "show changes before writing notes"). If there are any, tell the user plainly: their gate wins. OTB then records without asking only in its own operating files (workroom lists, the handoff memo) and proposes everything else for approval — core rule 9 already says this. Point `handoff.dir` and workrooms at folders outside the gated area, or ask the user to exempt those operating files from the gate.
 
 ## 1. Core block (consent)
@@ -21,6 +22,7 @@ Find out and tell the user in one short paragraph:
 2. Ask: insert into the global rules file, a project rules file, or not now.
 3. On yes: append the block (markers included) to the end of that file. If an older block exists, replace only the text between its markers.
 4. The block's text stays English (it is read by the model). Tell the user that is intentional.
+5. Save the original: write the block exactly as inserted (markers included) to `~/one-thread-brain/state/pristine/core-block.md`, and `installed.json` beside it (`version`, `tag`, `commit`, `date`). If the skill folder is not a git clone, copy its files to `pristine/skill/` too. Updates compare against this so the user's own edits survive (`update.md`). No question needed — it is OTB's own file.
 
 ## 2. Local config (consent)
 
@@ -32,7 +34,7 @@ Find out and tell the user in one short paragraph:
 
 1. Open `hooks/settings.snippet.json`. Replace `<SKILL_DIR>` with the absolute path of this skill folder (forward slashes).
 2. Show the user the merged `hooks` section of `~/.claude/settings.json` (before → after). Keep every existing hook; only add entries.
-3. On yes: back up `settings.json` (`settings.json.bak-<date>`), then write. Verify it still parses as JSON.
+3. On yes: back up `settings.json` (`~/one-thread-brain/backup/<YYYY-MM-DD>-install/settings.json`), then write. Verify it still parses as JSON.
 4. Hooks take effect in new sessions (or after the app reloads settings).
 5. Two hooks are optional — ask about each in one plain line: **brief checklist** (stops a worker brief once if it has no `check:` line; the tool names are Claude Code desktop's — set `briefCheck.startTools` for another app) and **new-version notice** (off until `updateCheck.enabled: true`; one small request to GitHub at most once a day). Leave out the entries the user declines.
 6. Create the team roster from `templates/ROSTER.md` at `roster.file` (default: next to the handoff memo), with main's row filled in.
@@ -45,7 +47,7 @@ To move "main" later: edit `main-session.txt` (one id per line; `#` comments all
 
 ## 5. Done
 
-Say in one or two lines what is now on, where the memo and config are, and how to undo (remove the block between markers, remove the hook entries, delete the config). Tell them how to update later: just say "update OTB". And that their own changes go outside the core block's markers or in the local config, so updates never overwrite them. Then continue with the tutorial's workroom step if it was not done.
+Say in one or two lines what is now on, where the memo and config are, and how to undo (remove the block between markers, remove the hook entries, delete the config). Tell them how to update later: a new version only sends a notice (if they turned it on); nothing changes until they say "update OTB". An update backs everything up first, keeps lines they changed themselves, and asks when one of their lines meets a change of ours; "undo the OTB update" puts everything back. Changes kept outside the core block's markers or in the local config never even need a question. Then continue with the tutorial's workroom step if it was not done.
 
 ## Uninstall
 

@@ -66,6 +66,14 @@ Then say it is more than a safety net, in three plain lines:
 
 Try it once: ask the user to ask "what's still open?" and answer from the memo.
 
+## 6b. When a new version comes out
+
+Three plain lines, no demo:
+
+- A new version never installs itself. If you turned on the notice, I'll say in one line that one is out — that's all.
+- Say "update OTB" when you want it: I back everything up first, keep the lines you changed yourself, and if one of them meets a change of ours I show you both and you choose.
+- Changed your mind? "Undo the OTB update" puts everything back.
+
 ## 7. "From now on, just keep talking here."
 
 Close with four lines:

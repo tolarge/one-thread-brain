@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // one-thread-brain — new-version notice (SessionStart, matcher "startup"). OFF by default.
 // Turn on with updateCheck.enabled: true in the local config. At most once per updateCheck.everyHours (default 24)
-// it asks GitHub for the repository's tags, compares with the installed version (top heading of CHANGELOG.md),
+// it asks GitHub for the repository's latest published release (drafts, pre-releases and bare tags don't count),
+// compares it with the installed version (top heading of CHANGELOG.md),
 // and if a newer one exists adds one line to the session: tell the user, they can say "update OTB".
 // Never downloads or changes anything. Silent on any error or when offline.
 'use strict';
@@ -43,15 +44,18 @@ async function main() {
     const ctrl = new AbortController();
     const t = setTimeout(() => ctrl.abort(), 4000);
     try {
-      const res = await fetch(`https://api.github.com/repos/${repo}/tags?per_page=30`, {
+      // ONE_THREAD_BRAIN_API_BASE: only for tests (a local stand-in for api.github.com).
+      const base = String(process.env.ONE_THREAD_BRAIN_API_BASE || 'https://api.github.com').replace(/\/+$/, '');
+      const res = await fetch(`${base}/repos/${repo}/releases/latest`, {
         headers: { 'User-Agent': 'one-thread-brain-update-check', Accept: 'application/vnd.github+json' },
         signal: ctrl.signal,
       });
       if (res.ok) {
-        const tags = await res.json();
-        const vs = tags.map((x) => String(x.name || '').replace(/^v/, '')).filter((v) => /^\d+\.\d+\.\d+$/.test(v));
-        vs.sort(cmp);
-        latest = vs.length ? vs[vs.length - 1] : latest;
+        const rel = await res.json();
+        const v = String((rel && rel.tag_name) || '').replace(/^v/, '');
+        if (!rel.draft && !rel.prerelease && /^\d+\.\d+\.\d+$/.test(v)) latest = v;
+      } else if (res.status === 404) {
+        latest = ''; // no published release yet
       }
     } finally {
       clearTimeout(t);

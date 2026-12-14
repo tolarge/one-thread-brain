@@ -12,7 +12,7 @@ Small Node.js scripts (no dependencies). All read the same local config via `lib
 | `main-handoff.js stop` | `Stop` | context > ~150k tokens (then every +120k) → asks main once to refresh sections 1–5 |
 | `main-handoff.js register` | by hand | marks the current thread as main; creates the memo from the template |
 | `brief-checklist.js` | `PreToolUse` (worker start · long message to a worker) | brief has no `check:` line → stops it once and shows the seven-point checklist; with the line it passes |
-| `update-check.js` | `SessionStart` (startup) | **off unless `updateCheck.enabled`** — at most once a day asks GitHub for tags; a newer version → one line to tell the user. Downloads and changes nothing |
+| `update-check.js` | `SessionStart` (startup) | **off unless `updateCheck.enabled`** — at most once a day asks GitHub for the latest **published release** (a bare tag doesn't count); a newer version → one line to tell the user. Downloads and changes nothing |
 
 ## Config keys used
 
