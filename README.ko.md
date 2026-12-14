@@ -174,7 +174,7 @@ Windows에서 시험했습니다. 훅은 Node 기본 기능(`fs` · `os` · `pat
 
 ## 업데이트 · 지우기 · 문제가 생기면
 
-- **업데이트:** **"OTB 업데이트 해줘"** 한마디면 됩니다. 지금 판과 최신 판을 견주고, 무엇이 좋아지는지 쉬운 말로 알려 준 뒤, 좋다고 하면 받아 와서 규칙 파일의 `one-thread-brain:core` 표시 사이 글만 바꿉니다. 내 설정 · 작업실 · 메모는 건드리지 않습니다. 새 판이 나오면 한 줄로 알려 주는 기능도 있습니다(`updateCheck.enabled`를 켜면, 하루 한 번까지만 확인). [`procedures/update.md`](procedures/update.md) · [`CHANGELOG.md`](CHANGELOG.md)
+- **업데이트:** **"OTB 업데이트 해줘"** 한마디면 됩니다. 지금 판과 최신 판을 견주고, 무엇이 좋아지는지 쉬운 말로 알려 준 뒤, 좋다고 하면 받아 와서 규칙 파일의 `one-thread-brain:core` 표시 사이 글만 바꿉니다. 내 설정 · 작업실 · 메모는 건드리지 않습니다. 새 판이 나오면 한 줄로 알려 주는 기능도 있습니다(`updateCheck.enabled`를 켜면, 하루 한 번까지만 확인). 0.2.x를 쓰고 있다면 그 판의 업데이트 절차는 새 파일이 이미 와 있다고 보므로, 처음 한 번만 "원스레드 브레인 최신 판 받아서 업데이트해 줘"라고 말합니다. [`procedures/update.md`](procedures/update.md) · [`CHANGELOG.md`](CHANGELOG.md)
 - **내 용도로 고쳐 쓰기:** 규칙이 평범한 글이라 AI에게 말로 시켜 고치면 됩니다. 내가 바꾼 규칙은 규칙 파일의 `one-thread-brain:core` 표시 **밖**(위나 아래)에, 설정은 내 설정 파일에 둡니다 — 업데이트는 표시 안쪽 글과 스킬 폴더만 새 글로 바꾸고, 그곳들은 건드리지 않습니다.
 - **지우기:** "원스레드 브레인 지워 줘"라고 하거나, 직접: 표시 사이 글 지우기 · 이 폴더를 가리키는 훅 항목 지우기 · 내 설정 파일 지우기. 작업실과 메모는 내 기록이라 남겨 둡니다. [`procedures/install.md`](procedures/install.md#uninstall)
 - **문제가 생기면:** 훅이 조용하면 → `node --version`과 `settings.json`의 훅 경로가 이 폴더를 가리키는지 확인. 압축 뒤 메모를 안 읽으면 → 메인 대화에서 `node hooks/main-handoff.js register`를 한 번 실행. 그래도 안 되면 → [이슈 남기기](https://github.com/tolarge/one-thread-brain/issues)

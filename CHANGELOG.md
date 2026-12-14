@@ -31,7 +31,7 @@ From a day of running OTB with several workers at once. Everything here was a re
 - New hook `hooks/update-check.js` (SessionStart:startup) — **off by default**; when on, one request to GitHub at most every `updateCheck.everyHours` (24); downloads and changes nothing.
 - `procedures/update.md`: step 0 (compare installed and latest, explain what gets better, fetch on yes), "Keep your own changes outside" (outside the markers, in the local config, in your own files), the optional notice. `SKILL.md` recognises "update OTB" in English and Korean.
 - New config keys `roster`, `briefCheck`, `updateCheck` (defaults in `hooks/lib/config.js`, example in `config.example.jsonc`). Existing configs keep working.
-- Migration: say "update OTB". The block between the markers is replaced; add the two new hooks only if you want them.
+- Migration: 0.2.x's update steps assume the new files are already in the folder, so the first time say "pull the latest one-thread-brain and update OTB"; from 0.3.0 on, "update OTB" alone does it. The release needs a `v0.3.0` tag — the update check and the notice read tags. The block between the markers is replaced; add the two new hooks only if you want them.
 
 ## 0.2.4 — 2026-12-13 — a clean start for a trial
 
