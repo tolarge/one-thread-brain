@@ -127,6 +127,10 @@ With all three, it runs fully; with fewer, it runs with more manual steps — th
 
 Two connection layers are kept apart: **Claude Code** (ready here: side sessions, hooks, auto memory) and **other environments** (general guidance for other coding agents via `AGENTS.md`, your own chat app, or plain chat). See [`procedures/adapters.md`](procedures/adapters.md) and `DESIGN.md` §3.
 
+Claude Code itself comes in two shapes, and workers look different in each:
+- **Desktop app (Code tab):** Claude opens a separate session for each job by itself. It shows up in the sidebar under your main conversation, and the sessions can message each other.
+- **Terminal (CLI):** Claude's own helpers are subagents. They run in the background and report back into the same conversation. Separate sessions are ones you start yourself: `claude --bg "<brief>"`, or `/bg` · `/fork` inside a conversation. List them with `claude agents` and open one with `claude attach <id>`. Sessions can message each other from v2.1.224 (macOS/Linux) or v2.1.234 (Windows); `/list-agents` shows which ones are reachable.
+
 ## Already have a second brain? Keep it — it becomes OTB's memory
 
 A second brain is the **record**: what you keep — notes, decisions, a status file, rules. OTB is the **operating structure** that makes that record usable day to day: a main thread that only judges and remembers, disposable workers that do the work, workroom lists and a handoff memo that connect them, and a weight limit so notes stay readable. It is not either/or: your second brain plugs in as OTB's memory layer, and OTB adds how work flows through it.
@@ -167,7 +171,7 @@ Not for you if you only ask one-off questions — a fresh chat is fine for that.
 Usually fewer in the main thread: heavy reading happens in workers and only summaries come back. Each worker starts fresh, so very small jobs can cost a little more than doing them inline — the rules keep tiny things in main.
 
 **Do I need Claude Code?**
-No. Claude Code gets the most automation (side sessions, hooks). Anywhere you can read/write files and open a second conversation, the method works with a few manual steps. See "Works with any AI".
+No. Claude Code gets the most automation. In the desktop app, Claude opens and follows worker sessions by itself. In the terminal, Claude uses background subagents, and you start separate sessions with `claude --bg`. The hooks work in both. Anywhere you can read/write files and open a second conversation, the method works with a few manual steps. See "Works with any AI".
 
 **What if I say no to the hooks?**
 Everything still works; you refresh the handoff memo yourself (the agent reminds you), and you run the note-weight scan when you like.

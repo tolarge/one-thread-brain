@@ -16,14 +16,15 @@ Check which of the three the environment has, then use the matching layer below.
 
 ### Desktop app
 
-- (b) Worker: `start_session` (side session) with the workroom as `cwd`; its report comes back to main automatically. Archive when done. Helpers inside a worker: the Agent tool.
+- (b) Worker: `start_session` (side session) with the workroom as `cwd`; its report comes back to main automatically. It shows in the sidebar under main, and sessions can message each other. Archive when done. Helpers inside a worker: the Agent tool.
 - (a) Rules: `~/.claude/CLAUDE.md`. Memory: the auto-memory folder and its `MEMORY.md` index.
 - (c) Hooks: `PostToolUse` (note weight) + `PreCompact` / `PostCompact` / `SessionStart(compact)` / `Stop` (handoff). Main is identified by `CLAUDE_CODE_HOST_SESSION_ID`.
 - Periodic pass (weight + mining memo copies): a scheduled task.
 
 ### CLI
 
-- (b) Worker: a new terminal in the workroom folder running `claude` with the brief, or `claude -p "<brief>"` for unattended jobs (output to a file). The Agent tool inside main is fine for small reading tasks only — its findings flow back into main.
+- (b) Worker: Claude can't open a separate session on its own here. Its own helpers are subagents. Started from main, they run in the background (Ctrl+B sends one there by hand), and their results come back into the same conversation — so keep them to reading and small jobs. For a real worker, the user starts a separate session in the workroom folder: `claude --bg "<brief>"`, or `/bg` · `/fork` inside a conversation. `claude agents` lists them and `claude attach <id>` opens one. `claude -p "<brief>"` (output to a file) still works for unattended one-shot jobs.
+- Sessions can message each other from v2.1.224 (macOS/Linux) or v2.1.234 (native Windows), with nothing to enable; `/list-agents` shows which sessions are reachable. Agent teams (several sessions working as one team) are an experimental feature, off by default (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`); OTB doesn't rely on them.
 - Main is identified by folder: `register` writes `cwd:<folder>`. Keep main in its own folder.
 - (c) Periodic pass: cron / Windows Task Scheduler → `node hooks/note-weight-scan.js`, then a `claude -p` job that follows `split-note.md` and the mining steps of `handoff.md`.
 
@@ -122,7 +123,7 @@ This is also how several AIs work together: each has its room; main decides whic
 
 | Principle | Desktop | CLI | Other agent | Own app | Plain chat |
 |---|---|---|---|---|---|
-| (b) worker per job | side session | new terminal / `claude -p` | internal sub-agent / one-shot call | new conversation | second window |
+| (b) worker per job | side session (Claude opens it) | background session you start (`claude --bg`) / `claude -p` | internal sub-agent / one-shot call | new conversation | second window |
 | bulk reading out of main | Agent tool | Agent tool | sub-agent | separate summarizing call | second window |
 | (a) always-on rules | CLAUDE.md | CLAUDE.md | AGENTS.md | system prompt | pasted at start |
 | (a) facts & decisions | auto memory | auto memory | memory/ + INDEX.md | memory/ + INDEX.md | user-kept files |

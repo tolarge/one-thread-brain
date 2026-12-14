@@ -9,6 +9,22 @@ All notable changes.
 
 Details: `procedures/update.md`.
 
+## 0.4.1 — 2026-12-15 — desktop app and terminal, told apart
+
+**What gets better**
+
+| Before | Now |
+|---|---|
+| The README said "Claude Code: side sessions" as if every Claude Code worked the same. A terminal user looked for side sessions Claude would open by itself, and didn't find them. | Two lines say what each shape does. **Desktop app (Code tab):** Claude opens a session per job, it shows in the sidebar, and sessions message each other. **Terminal:** Claude's own helpers are background subagents that report into the same conversation; separate sessions are ones you start (`claude --bg`, `/bg`, `/fork`; `claude agents`, `claude attach <id>`). |
+
+**Changes** (wording only — no rule, key or hook changes)
+
+- README (en, ko): the Claude Code layer paragraph gets a desktop-app line and a terminal line; the FAQ "Do I need Claude Code?" says the same in one sentence.
+- `procedures/adapters.md`: the CLI worker line follows the docs (subagents run in the background; separate sessions are user-started; cross-session messaging from v2.1.224 macOS/Linux, v2.1.234 Windows; agent teams experimental and not relied on). The desktop line notes the sidebar and messaging; the mapping table's CLI cell is updated.
+- `procedures/delegate.md`: "workers that can be resumed" names both shapes.
+- Source: the Claude Code docs pages `desktop`, `sub-agents`, `agent-view`, `cross-session-messaging`, `agent-teams` at code.claude.com/docs/en/, checked on 2026-12-15.
+- Migration: nothing to do. "update OTB" picks it up.
+
 ## 0.4.0 — 2026-12-14 — the window that needs you comes to you
 
 **What gets better**
