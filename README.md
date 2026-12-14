@@ -6,6 +6,10 @@
 
 **Just one chat window. A second brain and orchestration — for anyone.** Install with one sentence; update with one word: "update OTB".
 
+<a href="https://youtu.be/LEb1N4Umnmw"><img src="docs/otb-ad-thumbnail.png" alt="Watch: one chat window runs an AI team — OTB in 90 seconds" width="640"></a>
+
+*▶ [Watch OTB in 90 seconds](https://youtu.be/LEb1N4Umnmw) — Korean audio, English subtitles.*
+
 [한국어 README](README.ko.md)
 
 *Early version (0.3). Used daily by its author; packaged for others since December 2026. Tested with Claude Code on Windows; macOS/Linux and other agents: should work, not yet tested — reports welcome.*

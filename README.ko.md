@@ -6,6 +6,10 @@
 
 **채팅창은 오직 하나. 세컨드 브레인도, 오케스트레이션도, 누구나.** 설치는 한 문장, 업데이트는 한마디("OTB 업데이트 해줘").
 
+<a href="https://youtu.be/LEb1N4Umnmw"><img src="docs/otb-ad-thumbnail.png" alt="영상: 채팅창 하나로 AI 팀 부리기 — OTB 90초" width="640"></a>
+
+*▶ [90초 영상으로 보기](https://youtu.be/LEb1N4Umnmw) — 한국어 목소리 · 영어 자막.*
+
 [English README](README.md)
 
 *초기 판(0.3)입니다. 만든 사람이 매일 쓰는 방식을 2026년 12월에 남도 쓸 수 있게 묶었습니다. Windows의 Claude Code에서 시험했고, macOS · Linux · 다른 에이전트는 될 것으로 보지만 아직 시험 전입니다 — 써 보고 알려 주시면 반영합니다.*
