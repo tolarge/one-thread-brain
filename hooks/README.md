@@ -1,6 +1,6 @@
 # Hooks
 
-Small Node.js scripts (no dependencies). All read the same local config via `lib/config.js`, exit silently on any error, and never block the agent.
+Small Node.js scripts (no dependencies). All read the same local config via `lib/config.js` and exit silently on any error. Only `brief-checklist.js` ever blocks, once, and only a brief without a `check:` line. Only `update-check.js` touches the network, and only when you turn it on.
 
 | Script | Event | Does |
 |---|---|---|
@@ -11,6 +11,8 @@ Small Node.js scripts (no dependencies). All read the same local config via `lib
 | `main-handoff.js sessionstart` | `SessionStart` (compact) | injects "read the memo first" + the memo |
 | `main-handoff.js stop` | `Stop` | context > ~150k tokens (then every +120k) → asks main once to refresh sections 1–5 |
 | `main-handoff.js register` | by hand | marks the current thread as main; creates the memo from the template |
+| `brief-checklist.js` | `PreToolUse` (worker start · long message to a worker) | brief has no `check:` line → stops it once and shows the seven-point checklist; with the line it passes |
+| `update-check.js` | `SessionStart` (startup) | **off unless `updateCheck.enabled`** — at most once a day asks GitHub for tags; a newer version → one line to tell the user. Downloads and changes nothing |
 
 ## Config keys used
 
@@ -19,6 +21,8 @@ Small Node.js scripts (no dependencies). All read the same local config via `lib
 - `workrooms[].path` / `.list` — each workroom's list file is a hot file (`workroomListLimitKB`)
 - `noteWeight.logMonthHeading` — how a month starts in a running log, e.g. `## [{YYYY}-{MM}-`
 - `handoff.dir`, `memoFile`, `mainListFile`, `archiveDir`, `memoLimitKB`, `autoLimitKB`, `keepArchives`, `nudgeMinTokens`, `nudgeEveryTokens`
+- `briefCheck.enabled`, `startTools`, `messageTools`, `messageMinChars`, `markers` (extra words accepted instead of `check`)
+- `updateCheck.enabled` (default `false`), `everyHours` (default 24), `repo`, `stateDir`
 
 See `../config.example.jsonc`.
 

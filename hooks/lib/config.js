@@ -47,6 +47,20 @@ const DEFAULTS = {
     stateDir: '~/one-thread-brain/state/note-weight',
   },
   moments: { enabled: false, file: '' },
+  roster: { file: '~/one-thread-brain/handoff/ROSTER.md' },
+  briefCheck: {
+    enabled: true,
+    startTools: ['mcp__ccd_session__start_session'],
+    messageTools: ['SendMessage'],
+    messageMinChars: 700,
+    markers: [],
+  },
+  updateCheck: {
+    enabled: false,
+    everyHours: 24,
+    repo: 'tolarge/one-thread-brain',
+    stateDir: '~/one-thread-brain/state/update-check',
+  },
 };
 
 function candidates() {

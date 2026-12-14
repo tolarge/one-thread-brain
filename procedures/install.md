@@ -34,6 +34,8 @@ Find out and tell the user in one short paragraph:
 2. Show the user the merged `hooks` section of `~/.claude/settings.json` (before → after). Keep every existing hook; only add entries.
 3. On yes: back up `settings.json` (`settings.json.bak-<date>`), then write. Verify it still parses as JSON.
 4. Hooks take effect in new sessions (or after the app reloads settings).
+5. Two hooks are optional — ask about each in one plain line: **brief checklist** (stops a worker brief once if it has no `check:` line; the tool names are Claude Code desktop's — set `briefCheck.startTools` for another app) and **new-version notice** (off until `updateCheck.enabled: true`; one small request to GitHub at most once a day). Leave out the entries the user declines.
+6. Create the team roster from `templates/ROSTER.md` at `roster.file` (default: next to the handoff memo), with main's row filled in.
 
 ## 4. Register this thread as main
 
@@ -43,7 +45,7 @@ To move "main" later: edit `main-session.txt` (one id per line; `#` comments all
 
 ## 5. Done
 
-Say in one or two lines what is now on, where the memo and config are, and how to undo (remove the block between markers, remove the hook entries, delete the config). Then continue with the tutorial's workroom step if it was not done.
+Say in one or two lines what is now on, where the memo and config are, and how to undo (remove the block between markers, remove the hook entries, delete the config). Tell them how to update later: just say "update OTB". And that their own changes go outside the core block's markers or in the local config, so updates never overwrite them. Then continue with the tutorial's workroom step if it was not done.
 
 ## Uninstall
 

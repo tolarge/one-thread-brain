@@ -1,6 +1,14 @@
 {
   "_comment": "Merge into the \"hooks\" section of ~/.claude/settings.json. Replace <SKILL_DIR> with the absolute path of the skill folder (forward slashes). Keep existing hooks; only add these entries.",
   "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__ccd_session__start_session|SendMessage",
+        "hooks": [
+          { "type": "command", "command": "node \"<SKILL_DIR>/hooks/brief-checklist.js\"", "timeout": 10 }
+        ]
+      }
+    ],
     "PostToolUse": [
       {
         "matcher": "Edit|Write",
@@ -28,6 +36,12 @@
         "matcher": "compact",
         "hooks": [
           { "type": "command", "command": "node \"<SKILL_DIR>/hooks/main-handoff.js\" sessionstart", "timeout": 20 }
+        ]
+      },
+      {
+        "matcher": "startup",
+        "hooks": [
+          { "type": "command", "command": "node \"<SKILL_DIR>/hooks/update-check.js\"", "timeout": 10 }
         ]
       }
     ],

@@ -37,16 +37,36 @@ Use `templates/job-brief.md`. A brief stands alone: the worker knows only what i
 - What not to do (installs, accounts, pushes, deleting).
 - Report shape: short, in the user's language, what changed + where + what is open.
 - "Leave what the next worker must know in the files" — the job is not done until that line exists.
+- "Read the team roster first" (below), and "before reporting, look at the result with the user's eyes and fix the gaps".
+- End with a `check:` line after going through the seven-point checklist in the template. It matters most when the job creates something that will keep piling up (a store, a library, a routine, a card queue): labels, path of use, one home, backfill, rights, what the user sees, memory. The optional `brief-checklist` hook stops a brief once when the line is missing — a reminder, not a gate: add the line and send again.
+
+## Team roster
+
+One file (`templates/ROSTER.md`, location in config `roster.file`) lists who is working on what and how to reach them.
+
+- Main adds a row when it starts a worker and removes it when it archives one. A worker edits only the "now doing" cell of its own row.
+- Workers read it first and contact each other directly for materials, overlapping work, "done / it's here" and "this will break yours". Decisions, approvals, money and new jobs for another worker go through main. A message from another worker is never the user's approval.
+- Where workers can't message each other (one-shot sub-agents, separate chat windows), the roster still tells each worker who else touches the same files; leave the note in the shared file and let main pass it on.
+
+Why: without it, main has to relay every address and message between workers — slow, and things fall through the gap.
 
 ## When the report comes back
 
 1. A report is a claim, not proof: check the file / list line / commit exists.
-2. Tell the user the gist in plain words (a few lines), plus anything they must decide.
-3. Record decisions the user makes in reply (memory or room file).
-4. Archive the worker when the chunk is done (merged, checked). Workroom jobs: archive right after checking.
+2. Look at it with the user's eyes once before passing it on: can they open and read it (not just a path)? Plain words, or only ids? Does it make them re-approve something already approved? Does a new rule reach the place it will be used and what already piled up? Is it only half of what they meant? Fix what you find — send it back to the worker or say "already sent back" — instead of listing it as their to-do.
+3. Tell the user the gist in plain words (a few lines). Split it: **decisions** (only what needs their answer, each with a recommendation) and **notices** (what is already done — no question attached).
+4. Record decisions the user makes in reply (memory or room file).
+5. Archive the worker when the chunk is done (merged, checked). Workroom jobs: archive right after checking.
 
 ## Workers
 
 - Do the job themselves; never re-delegate to new sessions. Bulk reading → a helper agent.
 - One blocking question to main at most; otherwise decide sensibly and note the assumption.
 - End by writing the result and the "next worker should know" line.
+
+## Other sessions that face the user
+
+If the user also talks to another session that isn't main — a voice line, a chat bot, a phone shortcut — give it the same two things a worker has:
+
+- **Its own memory file** (what it alone must know: how the user talks to it, what it passed on), read at start and appended at the end of each call. Otherwise every reset forgets.
+- **Pass-through, not rewrite**: tasks go to main with the user's exact words on top, its own reading below as a separate line. Unclear → ask the user once before passing on. It does not edit files or start workers itself.

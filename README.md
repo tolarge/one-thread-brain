@@ -6,7 +6,7 @@
 
 [한국어 README](README.ko.md)
 
-*Early version (0.2). Used daily by its author; packaged for others since December 2026. Tested with Claude Code on Windows; macOS/Linux and other agents: should work, not yet tested — reports welcome.*
+*Early version (0.3). Used daily by its author; packaged for others since December 2026. Tested with Claude Code on Windows; macOS/Linux and other agents: should work, not yet tested — reports welcome.*
 
 **one-thread-brain (OTB)** is a skill for AI coding agents (built for Claude Code, portable to others) that turns a single ongoing conversation into a second brain and an orchestrator:
 
@@ -39,6 +39,17 @@ flowchart LR
 | You re-explain the project every time you open a new chat. | Each recurring topic has a workroom folder; a new session reads it and knows the story. |
 | Notes grow until nobody (human or AI) reads them. | Notes have a weight limit; heavy ones are split word-for-word. |
 
+## New in 0.3 — what gets better
+
+| Before | Now |
+|---|---|
+| Workers needed each other's files, so the main thread relayed every message between them. | Workers read a **team roster** and contact each other directly; decisions, approvals and money still go through main. |
+| A worker built something new but forgot labels, where it would be used, or the things that already existed — you had to point it out. | Every brief ends with a **`check:` line** after a seven-point checklist; an optional hook stops a brief once without it. |
+| Reports came back as a path and a session number. | Results are checked **with your eyes before they reach you**: plain names first, files opened for you, **decisions** (need your answer) apart from **notices** (already done). |
+| Updating meant pulling the folder yourself. | Say **"update OTB"** — it tells you what gets better, and updates on your yes. |
+
+Full list: [`CHANGELOG.md`](CHANGELOG.md).
+
 ## Quick start (Claude Code)
 
 **Easiest:** open Claude Code and say
@@ -65,7 +76,7 @@ Your personal settings (paths, workrooms, limits) live **outside** this reposito
 | Part | What | When it runs |
 |---|---|---|
 | Core rules | 10 lines added to your `CLAUDE.md` (with your consent) | every turn |
-| Hooks | note-weight warning · handoff memo before/after compaction | automatically, on events |
+| Hooks | note-weight warning · handoff memo before/after compaction · brief checklist (optional) · new-version notice (optional, off by default) | automatically, on events |
 | Skill body | procedures and templates: workrooms, delegating, splitting notes, handoff, backfill, updates | only when needed |
 
 **Three layers of memory**
@@ -163,13 +174,14 @@ Tested on Windows. The hooks use only Node's built-in `fs`, `os`, `path` and han
 
 ## Update, uninstall, trouble
 
-- **Update:** pull the new version into the skill folder, then say "update one-thread-brain". Only the text between the `one-thread-brain:core` markers in your rules file is replaced; your config, workrooms and memo are never touched. See [`procedures/update.md`](procedures/update.md) and [`CHANGELOG.md`](CHANGELOG.md).
+- **Update:** just say **"update OTB"** (or "update one-thread-brain"). It compares your version with the latest, tells you in plain words what gets better, and on your yes fetches it and replaces only the text between the `one-thread-brain:core` markers in your rules file; your config, workrooms and memo are never touched. Optional: turn on `updateCheck.enabled` to get a one-line notice when a new version is out (checked at most once a day). See [`procedures/update.md`](procedures/update.md) and [`CHANGELOG.md`](CHANGELOG.md).
+- **Make it yours:** the rules are plain text, so ask your agent to change how OTB works for you. Your own rules go in your rules file **outside** the `one-thread-brain:core` markers, and your settings in the local config — an update replaces the text inside the markers and the skill folder, never those.
 - **Uninstall:** say "uninstall one-thread-brain", or by hand: remove the block between the markers, remove the hook entries pointing to this folder, delete the local config. Your workrooms and memos stay — they are your records. See [`procedures/install.md`](procedures/install.md#uninstall).
 - **Something went wrong:** hooks silent → check `node --version` and that the hook paths in `settings.json` point to this folder; memo not read after compaction → run `node hooks/main-handoff.js register` once from your main conversation. Still stuck → [open an issue](https://github.com/tolarge/one-thread-brain/issues).
 
 ## Privacy
 
-Everything stays on your computer. The hooks use only Node's built-in file functions and make no network calls. What they write, all in folders you choose:
+Everything stays on your computer. The hooks use only Node's built-in functions and make no network calls — except the optional new-version notice, which is off unless you turn it on and then asks GitHub for the list of version tags at most once a day (nothing about you is sent beyond the request itself). What they write, all in folders you choose:
 
 - the handoff memo, which includes a short excerpt of your last few messages and of worker reports, so the next turn knows where you were;
 - a copy of the conversation summary each time the chat is compacted (in the handoff archive folder);
@@ -184,8 +196,8 @@ SKILL.md              entry point for the agent
 core-rules.md         the always-on block (between markers)
 tutorial.md           first-run conversation
 procedures/           install · workroom · delegate · split-note · handoff · backfill · records · update · adapters · moments
-templates/            workroom (rules, list, form, open items) · handoff memo · job brief
-hooks/                note-weight-warn · note-weight-scan · main-handoff · settings snippet
+templates/            workroom (rules, list, form, open items) · handoff memo · job brief · team roster
+hooks/                note-weight-warn · note-weight-scan · main-handoff · brief-checklist · update-check · settings snippet
 config.example.jsonc  local settings example
 DESIGN.md             design notes
 ```

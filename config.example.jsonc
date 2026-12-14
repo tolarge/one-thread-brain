@@ -55,5 +55,25 @@
   },
 
   // Optional: flag moments worth telling later (dev diary, build in public).
-  "moments": { "enabled": false, "file": "" }
+  "moments": { "enabled": false, "file": "" },
+
+  // Team roster: who works on what and how to reach them. Workers read it first (templates/ROSTER.md).
+  "roster": { "file": "~/one-thread-brain/handoff/ROSTER.md" },
+
+  // Brief checklist hook: stops a worker brief once if it has no "check:" line.
+  "briefCheck": {
+    "enabled": true,
+    "startTools": ["mcp__ccd_session__start_session"], // tools that start a worker
+    "messageTools": ["SendMessage"], // tools that message a worker…
+    "messageMinChars": 700, // …checked only when the message is at least this long
+    "markers": [] // extra words accepted instead of "check", e.g. the word in your language
+  },
+
+  // New-version notice: one small request to GitHub at most once a day; off unless you turn it on.
+  "updateCheck": {
+    "enabled": false,
+    "everyHours": 24,
+    "repo": "tolarge/one-thread-brain",
+    "stateDir": "~/one-thread-brain/state/update-check"
+  }
 }

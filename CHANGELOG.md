@@ -9,6 +9,30 @@ All notable changes.
 
 Details: `procedures/update.md`.
 
+## 0.3.0 — 2026-12-14 — a team that talks to itself, and one word to update
+
+From a day of running OTB with several workers at once. Everything here was a real snag first.
+
+**What gets better**
+
+| Before | Now |
+|---|---|
+| Two workers needed each other's files, so main relayed every address and message between them — slow, and things fell through the gap. | Workers read a **team roster** and contact each other directly for materials, overlaps, "done" and "this will break yours". Decisions, approvals, money and new jobs still go through main. |
+| A worker built a new parts store but forgot labels, or where it would be used, or the things that already existed — and the user had to point it out each time. | Every brief ends with a **`check:` line** after a seven-point checklist (labels · path of use · one home · backfill · rights · what the user sees · memory). An optional hook stops a brief once if the line is missing. |
+| Reports came back as "done — see `…/parts/x.png`, session a1b2…", and the user had to open the path and decode the numbers. | Workers and main look at a result **with the user's eyes before reporting** and fix the gaps. Plain names come before ids, files are opened for the user, and reports split **decisions** (needs your answer) from **notices** (already done). |
+| A voice-call session forgot everything when it was reset, and passed on its own guess of what the user meant. | Any other session that faces the user keeps **its own memory file** and passes tasks to main **in the user's exact words**. |
+| Updating meant pulling the folder yourself, then asking for the update. | Say **"update OTB"** (or "OTB 업데이트 해줘"). It checks the latest version, tells you what gets better in plain words, and on your yes fetches it and updates the block. An optional notice says once a day when a new version is out. |
+
+**Changes**
+
+- Core block → `v0.3.0`, still ten rules. Rule 2: a brief stands alone and ends with a check line; workers look at results with the user's eyes before reporting. Rule 5: workers read the team roster and may contact each other directly; decisions, approvals, money and new jobs go through main. Rule 10: no bare internal ids, put files where the user can open them, ask only what needs an answer (what's done is a notice).
+- New `templates/ROSTER.md`; `procedures/delegate.md` gains "Team roster", the report check and "Other sessions that face the user"; `templates/job-brief.md` gains the roster line, the gap check and the `check:` line with the seven points.
+- New hook `hooks/brief-checklist.js` (PreToolUse; tool names configurable; any brief with `check:` passes).
+- New hook `hooks/update-check.js` (SessionStart:startup) — **off by default**; when on, one request to GitHub at most every `updateCheck.everyHours` (24); downloads and changes nothing.
+- `procedures/update.md`: step 0 (compare installed and latest, explain what gets better, fetch on yes), "Keep your own changes outside" (outside the markers, in the local config, in your own files), the optional notice. `SKILL.md` recognises "update OTB" in English and Korean.
+- New config keys `roster`, `briefCheck`, `updateCheck` (defaults in `hooks/lib/config.js`, example in `config.example.jsonc`). Existing configs keep working.
+- Migration: say "update OTB". The block between the markers is replaced; add the two new hooks only if you want them.
+
 ## 0.2.4 — 2026-12-13 — a clean start for a trial
 
 From the third outside review (the same agent, verdict now "mostly sufficient"), which left four small points. Same meaning as 0.2.3 — the rules now say in the core block what the procedures already said.
