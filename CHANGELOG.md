@@ -28,7 +28,7 @@ Details: `procedures/update.md`.
 - `hooks/update-check.js`: reads the latest published release instead of tags (`ONE_THREAD_BRAIN_API_BASE` is for tests only).
 - `tutorial.md` step 6b, README (en, ko) table row and Update lines, `SKILL.md` ("undo the OTB update"), `hooks/README.md`. New `FEATURES.md`: what you can say and what happens.
 - Core block unchanged (stays `v0.4.0`).
-- **Agents updating from 0.4.1 or earlier:** the installed `procedures/update.md` is the old one (it pulls `main` and replaces the whole block). Do not follow it. Before changing anything, read the new procedure from the release (`git -C <SKILL_DIR> show v0.5.0:procedures/update.md`, or the release page) and follow that instead.
+- **Agents updating from 0.4.1 or earlier:** the installed `procedures/update.md` is the old one (it pulls `main` and replaces the whole block). Do not follow it. Before changing anything, read the procedure of the release you are updating to (`git -C <SKILL_DIR> show v<new>:procedures/update.md`, or that release's archive) and follow that instead. Don't pull `main` — it may hold unreleased work.
 - Migration: say "update OTB". Installs from 0.4.1 and earlier have no saved original yet; the update uses the version on your block's start marker (or the installed release) as the original, and asks about every differing line only if that can't be found.
 
 ## 0.4.1 — 2026-12-15 — desktop app and terminal, told apart

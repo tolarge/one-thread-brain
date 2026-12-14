@@ -31,7 +31,7 @@ If a rule is mixed, split it: the principle goes to the skill, the specifics to 
 
 ## Applying a new skill version to an installed user
 
-**Notice only, update on request.** A new version is never applied by itself. The optional notice (below) says one line; nothing changes until the user says "update OTB", "update one-thread-brain", "OTB 업데이트 해줘", "원스레드 브레인 업데이트해 줘" (or the same in their language). From there do all steps; ask only where marked.
+**Notice only, update on request.** A new version is never applied by itself. The optional notice (below) says one line; nothing changes until the user says "update OTB", "update one-thread-brain", "OTB 업데이트 해줘", "원스레드 브레인 업데이트해 줘" (or the same in their language). From there do all steps; ask only where marked. Talk in the user's language (local config `language`, else the language their rules file asks for, else the one they write in).
 
 The user may have edited OTB's own text — inside the core block, or a file in the skill folder. An update **keeps those edits**: it compares three texts — the **original** (what OTB shipped when this copy was installed), the **user's** current text, and the **new** version — line by line:
 
@@ -39,124 +39,148 @@ The user may have edited OTB's own text — inside the core block, or a file in 
 |---|---|
 | OTB only (user's line = original) | take the new line |
 | the user only (new line = original) | keep the user's line |
-| both, differently | **conflict — stop and ask** (screen below). Never re-add or blend lines on your own judgment |
+| both, differently | **conflict — ask** (step 5). Never re-add or blend lines on your own judgment |
 | both, the same way | take it |
+
+The same table applies to each value of a hook entry and to each file.
 
 Places (`~` = the user's home folder):
 
 | What | Where |
 |---|---|
-| Original copy | `~/one-thread-brain/state/pristine/` — `core-block.md` (the block exactly as OTB shipped it, markers included), `installed.json` (`version`, `tag`, `commit`, `date`), and for a non-git install `skill/` (the release files as installed) |
-| Full backup before each update | `~/one-thread-brain/backup/<YYYY-MM-DD>-<old>-to-<new>/` |
-| Update log | `~/one-thread-brain/update-log.md` (newest on top) |
+| Rules file | the file that holds the `one-thread-brain:core:start` marker — `~/.claude/CLAUDE.md`, a project `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` …; `installed.json` → `rulesFile` once recorded. More than one → ask which |
+| Original copy | `~/one-thread-brain/state/pristine/` — `core-block.md` (the block exactly as OTB shipped it, markers included), `installed.json` (`version`, `tag`, `commit` — full hash, `null` without git —, `date` of this install or update, `rulesFile`), and for a non-git install `skill/` (the release files as installed) |
+| Full backup before each update | `~/one-thread-brain/backup/<YYYY-MM-DD>-<old>-to-<new>/` (taken → add `-2`, `-3` …) |
+| Update log | `~/one-thread-brain/update-log.md` (title `# OTB update log`, newest entry on top) |
+
+**Line endings.** Run every `git` command here with `-c core.autocrlf=false`, and bring the three texts to the same line ending (LF) before comparing or merging; write the result back with the line ending the user's file had. Otherwise a one-line change looks like a whole file.
+
+**The marker's version is not the release version.** The start marker carries the version in which the block last changed (0.5.0 ships a block marked `v0.4.0`). That is normal, not a mismatch.
 
 ### 0. Versions — and only a published release
 
-- Installed version: the top `## x.y.z` heading of `CHANGELOG.md` in the skill folder.
+- Installed version: the top `## x.y.z` heading of `CHANGELOG.md` in the skill folder (compare only the number at the start of the heading).
 - Latest version: the repository's **latest published release** — `https://api.github.com/repos/tolarge/one-thread-brain/releases/latest` (`tag_name`; drafts and pre-releases are never returned), or the page `https://github.com/tolarge/one-thread-brain/releases/latest`. A tag with no release, or a newer commit on `main`, is **not** a version: never install it.
-- Same version → say so in one line and stop. Can't reach the release page → say so and stop (don't guess from tags or `main`).
+- Same version → say so in one line and stop. Installed is **newer** than the latest release (an unreleased copy) → say so and stop. Can't reach the release page → say so and stop (don't guess from tags or `main`).
 - Fetch it without changing anything yet:
-  - git clone: `git -C <SKILL_DIR> fetch --tags origin`. Check: the tag exists (`git -C <SKILL_DIR> rev-parse --verify "v<new>^{commit}"`), it is on `main` (`git -C <SKILL_DIR> merge-base --is-ancestor v<new> origin/main`), and `git -C <SKILL_DIR> show v<new>:CHANGELOG.md` has `## <new>` as its top heading.
-  - not a git clone: download that release's source archive into a new temporary folder (outside the skill folder) and check its `CHANGELOG.md` top heading.
+  - git clone: `git -C <SKILL_DIR> fetch --tags origin`. Check: the tag exists (`git -C <SKILL_DIR> rev-parse --verify "v<new>^{commit}"`), it is on `main` (`git -C <SKILL_DIR> merge-base --is-ancestor v<new> origin/main`), and the top heading of `git -C <SKILL_DIR> show v<new>:CHANGELOG.md` starts with `## <new>`.
+  - not a git clone: download that release's source archive into a new temporary folder (outside the skill folder) and check its `CHANGELOG.md` the same way.
   - Any check fails → stop and tell the user what didn't match. Install nothing.
+- **Follow the new release's procedure.** If `procedures/update.md` of `v<new>` differs from the installed one, read the new one and follow it from here.
 
-### 1. Explain, then ask once
+### 1. Explain, then ask once to start
 
-Read the `CHANGELOG.md` entries between the two versions and tell the user, in their language and plain words, **what gets better for them** (the "What gets better" rows, not the file list). Then: "I'll back everything up first. Lines you changed yourself are kept; if one of them meets a change of ours, I'll show you both and you choose. Update now?"
+Read the `CHANGELOG.md` entries between the two versions and tell the user, in plain words, **what gets better for them** (the "What gets better" rows, not the file list; if an entry has none, say in plain words what its "Changes" do for them). Then: "I'll back everything up first. Lines you changed yourself are kept; if one of them meets a change of ours, I'll show you both and you choose. Update now?"
+
+Every later question (conflicts, new hooks, new keys, template news) is gathered in steps 3–4 and asked together in step 5, **before anything is written**.
 
 ### 2. Back up everything
 
-Copy into the backup folder, keeping their names: the rules file (whole file), `~/.claude/settings.json`, the local config, and the whole skill folder (with `.git`). Check the copies exist before going on.
+Copy into the backup folder, **keeping the paths relative to the home folder** (so undo knows where each file goes back): the rules file, `~/.claude/settings.json`, the local config, the whole skill folder (with `.git` if it has one), `~/one-thread-brain/state/pristine/` and `update-log.md` if they exist. Add `restore.txt`: one line per item, `backup path → original absolute path`. Compare the copies with the originals before going on.
 
 ### 3. Find the three texts
 
-**a. Core block** (between `one-thread-brain:core:start` and `:end`, marker lines excluded):
+Work in a new temporary folder **outside the skill folder** (step 6 overwrites the skill folder).
+
+**a. Core block** (between the markers, marker lines excluded):
 - user = the block in the rules file now;
 - new = the block in the new `core-rules.md`;
-- original = `pristine/core-block.md` if its version matches the version on the installed start marker. Otherwise the block from `core-rules.md` of that version (`git -C <SKILL_DIR> show v<marker version>:core-rules.md`, or that release's archive). No version on the marker, or that version can't be fetched → **no original**: every line where user and new differ is asked about (step 5), none is decided alone.
+- original, first that exists:
+  1. `pristine/core-block.md`, if its start-marker version equals the installed block's start-marker version;
+  2. the block of the **installed release's** `core-rules.md` (`git -C <SKILL_DIR> show HEAD:core-rules.md`, or the installed version's archive), if its start-marker version equals the installed block's;
+  3. the block of `core-rules.md` at the marker's version (`git show v<marker version>:core-rules.md`, or that release's archive);
+  4. none → **no original**: every line where user and new differ is asked about (step 5), none decided alone.
 
 **b. Skill folder files:**
-- git clone: original = the commit checked out now (`HEAD`); user-edited files = `git -C <SKILL_DIR> status --porcelain` (modified and deleted tracked files; untracked files are the user's own and stay as they are); new = `v<new>`.
-- not a git clone: original = `pristine/skill/`, or — if missing — the archive of the installed version (CHANGELOG top heading) downloaded like step 0; user = the folder now; new = the new archive. A file that differs from the original is user-edited. Neither original available → every file that differs from the new one is asked about.
+- git clone: original = the commit checked out now (`HEAD`); user-edited files = modified or deleted tracked files in `git -C <SKILL_DIR> status --porcelain`; new = `v<new>`.
+- not a git clone: original = `pristine/skill/`, or — if missing — the installed version's archive downloaded like step 0; user = the folder now; new = the new archive. A file that differs from the original is user-edited. Neither original available → every file that differs from the new one is asked about.
+- **The user's own files** are files the original doesn't have (untracked, or ignored by git). They stay as they are. If the new version adds a file with the same name → conflict (step 5: keep theirs under that name, or take ours and keep theirs as `<name>.mine`).
+- A file the new version deletes but the user edited, or one the user deleted but the new version changed → conflict.
 
-**c. Hook entries** in `~/.claude/settings.json` that point to `<SKILL_DIR>/hooks/`: original = `hooks/settings.snippet.json` of the installed version, new = of the new version (`<SKILL_DIR>` filled in both), user = the entries now. Compare entry by entry with the table above: a new entry → offer to add (ask); an entry OTB removed that the user didn't touch → offer to remove (ask); a value only the user changed (a timeout, a matcher) → keep. Every other hook in the file is the user's: untouched.
+**c. Hook entries** in `~/.claude/settings.json` that point to `<SKILL_DIR>/hooks/`. An entry is identified by **event + matcher + script name**; its values are `timeout` and the rest of `command`. Original = `hooks/settings.snippet.json` of the installed version, new = of the new version (`<SKILL_DIR>` filled in both), user = the entries now. Apply the table per value: OTB-only change → write the new value; user-only change → keep; both changed → conflict (step 5). A new entry → offer to add. An entry OTB removed that the user didn't touch → offer to remove. Every other hook in the file is the user's: untouched.
 
-**d. Local config:** user's values are always kept. New keys → show them with their defaults and add on yes. A key the new version no longer reads → tell the user; remove only on yes.
+**d. Local config:** the user's values are always kept. New keys → show them with their defaults and offer to add them; put each new key, with the comment line that belongs to it in `config.example.jsonc`, at the same place as in the example (or at the end of its section). A key the new version no longer reads → tell the user; remove only on yes.
 
-**e. Files the user made from templates** (handoff memo, team roster, workroom files): never changed. If `templates/` changed between the versions (`git -C <SKILL_DIR> diff HEAD v<new> -- templates/`), say in one line what is new there ("the roster template now has a 'waiting on' column") and offer to add it.
+**e. Files the user made from templates** (handoff memo, team roster, workroom files): never changed unasked. Compare `templates/` of the two versions (`git -C <SKILL_DIR> diff HEAD v<new> -- templates/`, or the two archives). A visible new part (a section, a column) → say in one line what it is and which of the user's files it would go into, and offer to add it there. Wording or comments only → say nothing.
 
 ### 4. Merge
 
-For each block or file with an original, write the three texts to a temporary folder and run:
+For each block or file with an original, write the three texts (LF) into the temporary folder and run:
 
 ```
-git merge-file -p --diff3 user.txt original.txt new.txt > merged.txt
+git -c core.autocrlf=false merge-file -p --diff3 user.txt original.txt new.txt > merged.txt
 ```
 
-Exit code 0 = no conflict; a positive number = that many conflicts, marked `<<<<<<<` / `|||||||` / `=======` / `>>>>>>>` in `merged.txt`. Count, for the log, lines taken from OTB and lines kept from the user (`git diff --no-index original.txt user.txt` and `original.txt new.txt`).
+Exit code 0 = no conflict; a positive number = that many conflicts, marked `<<<<<<<` / `|||||||` / `=======` / `>>>>>>>` in `merged.txt`.
 
-A file the new version deletes but the user edited, or a file the user deleted but the new version changed → a conflict too.
+Keep a tally for the log, in **places** (a rule of the block, a line of a file, a hook value, a config key): updated from OTB, kept from the user, chosen by the user, OTB changes not taken. Files OTB replaced and the user never touched are one line: "other files: N updated".
 
-### 5. Ask about each conflict
+### 5. Ask — all questions, one at a time
 
-Show conflicts one at a time, in the user's language, plain words, no conflict markers. For each, first decide whether the two changes **contradict** each other:
+Number every question of this update together ("2 of 5"): block and file conflicts, hook values, new hooks, new keys, template news.
+
+**Text conflicts.** First decide whether the two changes **contradict** each other:
 
 > **Can someone follow both versions in the same situation without breaking either?** No → they contradict.
 
-They contradict when one says do X and the other says don't or never X; they set different values for the same thing (a number, a limit, a path, on/off, who does it, when); one narrows or removes what the other keeps or widens; or one makes an exception the other forbids. They don't contradict when they talk about different things, one only adds a detail the other leaves alone, or one is a rewording. **Unsure → treat as contradicting.**
+They contradict when one says do X and the other says don't or never X; they set different values for the same thing (a number, a limit, a path, on/off, who does it, when); one narrows or removes what the other keeps or widens; or one makes an exception the other forbids. They don't contradict when they talk about different things, one only adds a detail the other leaves alone, or one is a rewording. **Unsure → treat as contradicting.** Also read option 1's result against the rest of the block: if it clashes with another rule, say which.
 
 Screen:
 
-> **Two edits meet here — please choose (1 of 2)**
+> **Two edits meet here — please choose (1 of 3)**
 > Where: \<plain place, e.g. "your rules file, one-thread-brain block, rule 2"\>
 >
 > - Original: "…"
 > - Your edit: "…"
 > - New version: "…"
 >
-> 1. **Keep both** — the new text, with your sentence added after it. \<reason\>
+> 1. **Keep both** — "\<the exact text this gives\>". \<reason\>
 > 2. **Keep yours** — the new version's change to this line is not taken. \<reason\>
-> 3. **Take the new one** — your sentence is saved in the update log, not lost. \<reason\>
+> 3. **Take the new one** — your text is saved in the update log, not lost. \<reason\>
 >
 > Everything is backed up, so any choice can be undone.
 
+- Option 1's text: the new version with what the user **added** put back in; if the user **rewrote** the line rather than adding to it, option 1 is the new text followed by the user's text — show it exactly.
 - **Not contradicting** → put "(recommended)" after option 1, with one line why ("they talk about different things, so both can hold").
 - **Contradicting** → no recommendation. Give each option its reason, and say plainly at option 1: "these two say opposite things — keeping both would leave two rules that clash, and I couldn't tell which to follow."
+- **A single value** (a hook timeout, a number) → only options 2 and 3, no recommendation.
 
 Write exactly what the user chose. If they write their own wording instead, use it as given.
 
 ### 6. Write and check
 
-- Git clone: `git -C <SKILL_DIR> checkout -f --detach v<new>` (the backup and the saved user texts come first), then write the merged files back over it. The folder now sits on the release tag with the user's edits on top — the next update finds them again the same way.
-- Not a git clone: replace the folder's files with the new archive's, then write the merged files back. Keep files that are only the user's.
-- Core block: replace the text between the markers with the merged block; the start marker gets the new version.
-- Hooks, config: write only what was agreed.
-- Check: `settings.json` and the local config still parse; the rules file has exactly one start and one end marker; no conflict markers are left in any file.
+- Git clone: `git -c core.autocrlf=false -C <SKILL_DIR> checkout -f --detach v<new>`, then write the merged files back over it from the temporary folder. The folder now sits on the release tag with the user's edits on top — the next update finds them again the same way. Lines where the user took ours are simply no longer edits.
+- Not a git clone: make the folder match the new archive — add and replace its files, delete files the new version deleted (unless step 5 kept them) — then write the merged files back. The user's own files stay.
+- Core block: replace the text between the markers with the merged block; the start marker gets the new block's version.
+- Hooks, config, template parts: write only what was agreed.
+- Check: `settings.json` parses (`JSON.parse`); the local config parses as JSONC (`node -e "require('<SKILL_DIR>/hooks/lib/config.js').load()"` runs without error); the rules file has exactly one start and one end marker; no conflict markers are left in any written file.
 
 ### 7. Save the new original, write the log, report
 
-- `pristine/core-block.md` = the **new version's** block as shipped (not the merged one); `installed.json` = new version, tag, commit, date; non-git: `pristine/skill/` = the new archive's files.
-- Add to the top of `update-log.md`, in the user's language:
+- `pristine/core-block.md` = the **new version's** block as shipped (not the merged one); `installed.json` = new version, tag, commit, date, rules file; non-git: `pristine/skill/` = the new archive's files.
+- Add an entry to the top of `update-log.md`, in the user's language:
 
 ```
 ## 2026-12-20 — 0.4.1 → 0.5.0
-- Updated (OTB's changes): core rule 2, procedures/delegate.md — 6 lines
-- Kept (your edits): core rule 7 (your sentence), hooks/note-weight-warn timeout 20
-- You chose: core rule 2 → keep both
-- Saved, not applied: "…" (your old sentence for rule 5)
+- Updated (OTB's changes): core rule 9 · procedures/delegate.md 1 line · other files: 23 updated
+- Kept (your edits): core rule 4 (your sentence) · hook note-weight-warn timeout 20
+- You chose: core rule 2 → keep both · core rule 6 → keep yours
+- Not taken (new version): core rule 6 "…" · note-weight-warn timeout 15
+- Saved, not applied (yours): —
+- Added: config key fakeKey (off)
 - Backup: ~/one-thread-brain/backup/2026-12-20-0.4.1-to-0.5.0/
 - Undo: say "undo the OTB update"
 ```
 
-- Report in two or three lines: how many lines updated, kept, chosen; where the backup is; the undo line. Then anything new to turn on (new optional hooks, new keys).
+- Report in two or three lines: how many places updated, kept, chosen; where the backup is; the undo line. Then anything new to turn on (new optional hooks, new keys).
 
 ### Undo
 
-"Undo the OTB update" (any language): take the newest backup folder in the log, show its date and versions, and on yes copy back the rules file, `settings.json`, the local config and the whole skill folder. Restore `pristine/` to the old version (from the backup's skill folder: `core-rules.md` block and version). Add an "Undone" line to the log.
+"Undo the OTB update" (any language): take the newest backup in the log, show its date and versions, and on yes copy every item back as listed in its `restore.txt` (for a git clone the backed-up skill folder, `.git` included, replaces the current one). Add an "Undone" entry to the log.
 
 ### Installs from 0.4.1 and earlier
 
-There is no `pristine/` yet. Step 3 uses the fallbacks: the version on the start marker for the block (exact for nearly everyone), `HEAD` for a git clone, the installed version's archive otherwise. Only when none of those exists is every differing line asked about. After this first update `pristine/` exists.
+Their installed `procedures/update.md` is the old one; the 0.5.0 changelog entry tells the agent to switch to this procedure before changing anything. There is no `pristine/` yet: step 3 uses the fallbacks (the installed release's block, `HEAD` for a git clone, the installed version's archive otherwise). Only when none of those exists is every differing line asked about. After this first update `pristine/` exists.
 
 ## Keep your own changes outside — still the easiest
 

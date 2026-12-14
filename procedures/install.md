@@ -22,7 +22,7 @@ Find out and tell the user in one short paragraph:
 2. Ask: insert into the global rules file, a project rules file, or not now.
 3. On yes: append the block (markers included) to the end of that file. If an older block exists, replace only the text between its markers.
 4. The block's text stays English (it is read by the model). Tell the user that is intentional.
-5. Save the original: write the block exactly as inserted (markers included) to `~/one-thread-brain/state/pristine/core-block.md`, and `installed.json` beside it (`version`, `tag`, `commit`, `date`). If the skill folder is not a git clone, copy its files to `pristine/skill/` too. Updates compare against this so the user's own edits survive (`update.md`). No question needed — it is OTB's own file.
+5. Save the original: write the block exactly as inserted (markers included) to `~/one-thread-brain/state/pristine/core-block.md`, and `installed.json` beside it (`version`, `tag`, `commit` — full hash, `null` without git —, `date`, `rulesFile` — the file the block went into). If the skill folder is not a git clone, copy its files to `pristine/skill/` too. Updates compare against this so the user's own edits survive (`update.md`). No question needed — it is OTB's own file.
 
 ## 2. Local config (consent)
 
