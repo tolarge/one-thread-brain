@@ -10,6 +10,8 @@
 
 *▶ [90초 영상으로 보기](https://youtu.be/LEb1N4Umnmw) — 한국어 목소리 · 영어 자막.*
 
+*▶ [1분 꿀팁판(숏폼)](https://youtube.com/shorts/EEjbnhIQna0)*
+
 [English README](README.md)
 
 *초기 판(0.4)입니다. 만든 사람이 매일 쓰는 방식을 2026년 12월에 남도 쓸 수 있게 묶었습니다. Windows의 Claude Code에서 시험했고, macOS · Linux · 다른 에이전트는 될 것으로 보지만 아직 시험 전입니다 — 써 보고 알려 주시면 반영합니다.*

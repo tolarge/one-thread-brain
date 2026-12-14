@@ -10,6 +10,8 @@
 
 *▶ [Watch OTB in 90 seconds](https://youtu.be/LEb1N4Umnmw) — Korean audio, English subtitles.*
 
+*▶ [1-minute tips version (Shorts)](https://youtube.com/shorts/EEjbnhIQna0)*
+
 [한국어 README](README.ko.md)
 
 *Early version (0.4). Used daily by its author; packaged for others since December 2026. Tested with Claude Code on Windows; macOS/Linux and other agents: should work, not yet tested — reports welcome.*
