@@ -60,6 +60,10 @@
   // Team roster: who works on what and how to reach them. Workers read it first (templates/ROSTER.md).
   "roster": { "file": "~/one-thread-brain/handoff/ROSTER.md" },
 
+  // When a worker waits for your answer (an approval, a choice), main opens that worker's window in front of you
+  // (where the tool can open windows) and tells you in one line what to answer there. false = only the one-line pointer.
+  "openWaitingWorker": true,
+
   // Brief checklist hook: stops a worker brief once if it has no "check:" line.
   "briefCheck": {
     "enabled": true,

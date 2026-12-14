@@ -40,6 +40,18 @@ Use `templates/job-brief.md`. A brief stands alone: the worker knows only what i
 - "Read the team roster first" (below), and "before reporting, look at the result with the user's eyes and fix the gaps".
 - End with a `check:` line after going through the seven-point checklist in the template. It matters most when the job creates something that will keep piling up (a store, a library, a routine, a card queue): labels, path of use, one home, backfill, rights, what the user sees, memory. The optional `brief-checklist` hook stops a brief once when the line is missing — a reminder, not a gate: add the line and send again.
 
+## When a worker waits for the user
+
+Some things only the user can give: an approval (merge, publish, spend), a choice between options, a sign-in. A message passed on by main or another worker is not the user's approval. When a worker stops on one of these, don't leave the user to find the right window.
+
+- **If the tool can open a session's window** (pin it, open it side by side, bring it to the front): open that worker's window in front of the user, then say in one line, in their language, what to answer there — e.g. "In the window I just opened, answer 'yes, merge'."
+- **If it can't**: name the worker (its plain name, plus a link if the tool has one) and the one line to answer there.
+- One window per waiting question; when several wait at once, open them one after another or list them in order of urgency.
+- Main still says what the decision is about and recommends an answer — opening the window is the shortcut, not the explanation.
+- Off switch: `openWaitingWorker: false` in the local config (default `true`). When off, only the one-line pointer is given.
+
+Why: a worker was waiting for a yes, and the user didn't know which of many windows was asking.
+
 ## Team roster
 
 One file (`templates/ROSTER.md`, location in config `roster.file`) lists who is working on what and how to reach them.

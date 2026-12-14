@@ -44,6 +44,16 @@ When the report returns, show the user:
 2. the new line in the list,
 3. "the helper is done and archived — its memory lives in these files, not in the chat."
 
+## 5b. When a helper needs you ⏸
+
+Show it once, on purpose. Give the same room's worker (or a new tiny one) a step that needs the user's own answer — e.g. "before saving the result, ask the user to pick one of two titles".
+
+When it stops to ask, follow `procedures/delegate.md` → "When a worker waits for the user": open that worker's window in front of the user if your tool can, and say in one line what to answer there. Then tell the user, in plain words:
+
+> When a helper needs your yes or your choice, I'll open its window for you and tell you what to answer. You don't have to hunt for it.
+
+Mention the off switch (`openWaitingWorker: false` in the local config). If the tool can't open windows, show the one-line pointer instead (the helper's name and what to answer).
+
 ## 6. Where the handoff memo lives
 
 Run `node <SKILL_DIR>/hooks/main-handoff.js register` (or explain the manual version). Show the memo's five sections in one line each, and say what happens when the chat gets long: the memo is saved automatically before the chat is compressed, and read first right after.

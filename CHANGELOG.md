@@ -9,6 +9,23 @@ All notable changes.
 
 Details: `procedures/update.md`.
 
+## 0.4.0 — 2026-12-14 — the window that needs you comes to you
+
+**What gets better**
+
+| Before | Now |
+|---|---|
+| A worker stopped to wait for the user's yes (merge, publish, a choice). The user had many windows open and didn't know which one was asking. | Main **opens that worker's window in front of the user** (pinned, side by side, or brought forward — wherever the tool can open windows) and says in one line what to answer there: "In the window I just opened, answer 'yes, merge'." |
+| Where the app can't open windows, "a worker is waiting" left the user to search. | Main names the worker and the exact line to answer there. |
+
+**Changes**
+
+- Core block → `v0.4.0`, still ten rules. Rule 10: when a worker waits on something only the user can give, bring its window in front of the user if the tool can, and say in one line what to answer.
+- `procedures/delegate.md`: new "When a worker waits for the user" — open the window if the tool can, otherwise name the worker and the line to answer; one window per waiting question; main still explains and recommends.
+- `tutorial.md`: new step 5b "When a helper needs you" — the first-time user sees it happen once.
+- New config key `openWaitingWorker` (default `true`; `false` = only the one-line pointer). Defaults in `hooks/lib/config.js`, example in `config.example.jsonc`. Hooks unchanged.
+- Migration: say "update OTB". Nothing else to do; turn it off with `openWaitingWorker: false` if you prefer.
+
 ## 0.3.0 — 2026-12-14 — a team that talks to itself, and one word to update
 
 From a day of running OTB with several workers at once. Everything here was a real snag first.

@@ -48,6 +48,7 @@ const DEFAULTS = {
   },
   moments: { enabled: false, file: '' },
   roster: { file: '~/one-thread-brain/handoff/ROSTER.md' },
+  openWaitingWorker: true,
   briefCheck: {
     enabled: true,
     startTools: ['mcp__ccd_session__start_session'],

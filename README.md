@@ -12,7 +12,7 @@
 
 [한국어 README](README.ko.md)
 
-*Early version (0.3). Used daily by its author; packaged for others since December 2026. Tested with Claude Code on Windows; macOS/Linux and other agents: should work, not yet tested — reports welcome.*
+*Early version (0.4). Used daily by its author; packaged for others since December 2026. Tested with Claude Code on Windows; macOS/Linux and other agents: should work, not yet tested — reports welcome.*
 
 **one-thread-brain (OTB)** is a skill for AI coding agents (built for Claude Code, portable to others) that turns a single ongoing conversation into a second brain and an orchestrator:
 
@@ -45,7 +45,7 @@ flowchart LR
 | You re-explain the project every time you open a new chat. | Each recurring topic has a workroom folder; a new session reads it and knows the story. |
 | Notes grow until nobody (human or AI) reads them. | Notes have a weight limit; heavy ones are split word-for-word. |
 
-## New in 0.3 — what gets better
+## New in 0.3 and 0.4 — what gets better
 
 | Before | Now |
 |---|---|
@@ -53,6 +53,7 @@ flowchart LR
 | A worker built something new but forgot labels, where it would be used, or the things that already existed — you had to point it out. | Every brief ends with a **`check:` line** after a seven-point checklist; an optional hook stops a brief once without it. |
 | Reports came back as a path and a session number. | Results are checked **with your eyes before they reach you**: plain names first, files opened for you, **decisions** (need your answer) apart from **notices** (already done). |
 | Updating meant pulling the folder yourself. | Say **"update OTB"** — it tells you what gets better, and updates on your yes. |
+| *0.4:* A worker waited for your yes, and you didn't know which of many windows was asking. | Main **opens that worker's window in front of you** and says in one line what to answer there (where your app can open windows; on by default, `openWaitingWorker` turns it off). |
 
 Full list: [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -70,7 +71,7 @@ git clone https://github.com/tolarge/one-thread-brain ~/.claude/skills/one-threa
 
 then say **"Set up one-thread-brain"** in your main conversation.
 
-**What happens next (about 10 minutes):** the tutorial checks your setup → shows the 10 core rules and asks before adding them → asks before adding the hooks → builds your first workroom with you → sends one tiny job to a fresh worker and shows you where its result and memory landed. Nothing is changed without your yes.
+**What happens next (about 10 minutes):** the tutorial checks your setup → shows the 10 core rules and asks before adding them → asks before adding the hooks → builds your first workroom with you → sends one tiny job to a fresh worker and shows you where its result and memory landed → shows what happens when a helper needs your answer. Nothing is changed without your yes.
 
 Requirements: Node.js 18+ for the hooks (everything else works without it).
 Other agents (Codex, Cursor, Gemini CLI, your own app): see [Works with any AI](#works-with-any-ai--and-why).
