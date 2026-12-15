@@ -48,7 +48,7 @@ Places (`~` = the user's home folder):
 
 | What | Where |
 |---|---|
-| Rules file | the file that holds the `one-thread-brain:core:start` marker — `~/.claude/CLAUDE.md`, a project `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` …; `installed.json` → `rulesFile` once recorded. More than one → ask which |
+| Rules file | the file that holds the `one-thread-brain:core:start` marker — `~/.claude/CLAUDE.md`, a project `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` …; `installed.json` → `rulesFile` once recorded. The saved copy under `~/one-thread-brain/` is not a rules file. More than one → ask which |
 | Original copy | `~/one-thread-brain/state/pristine/` — `core-block.md` (the block exactly as OTB shipped it, markers included), `installed.json` (`version`, `tag`, `commit` — full hash, `null` without git —, `date` of this install or update, `rulesFile`), and for a non-git install `skill/` (the release files as installed) |
 | Full backup before each update | `~/one-thread-brain/backup/<YYYY-MM-DD>-<old>-to-<new>/` (taken → add `-2`, `-3` …) |
 | Update log | `~/one-thread-brain/update-log.md` (title `# OTB update log`, newest entry on top) |
