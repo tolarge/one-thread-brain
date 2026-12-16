@@ -223,10 +223,10 @@ Skill files are in English (the AI reads them). The agent talks to you, reports,
 
 ## Credits
 
-Made by **Coding Illiterate (코딩 문맹)** — a YouTube series about building and running apps with AI as a non-developer.
-Channel: https://www.youtube.com/@code-illiterate
+Made by **바코드 (VIBE CODE DREAM)** — a YouTube series about building and running apps with AI.
+Channel: https://www.youtube.com/@vibecodedream
 
-**The story behind this skill:** in the series episodes on the channel — https://www.youtube.com/@code-illiterate
+**The story behind this skill:** in the series episodes on the channel — https://www.youtube.com/@vibecodedream
 
 **Feedback:** questions, bugs and "it worked for me on …" reports → [Issues](https://github.com/tolarge/one-thread-brain/issues).
 

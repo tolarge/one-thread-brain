@@ -223,10 +223,10 @@ FEATURES.md           무엇을 말하면 무엇이 되는지 (영어)
 
 ## 만든 사람
 
-**코딩 문맹 (Coding Illiterate)** — 개발자가 아닌 사람이 AI로 앱을 만들고 운영하는 이야기를 담는 유튜브 연재.
-채널: https://www.youtube.com/@code-illiterate
+**바코드 (VIBE CODE DREAM)** — AI와 함께 앱을 만들고 운영하는 이야기를 담는 유튜브 연재.
+채널: https://www.youtube.com/@vibecodedream
 
-**이 스킬이 만들어진 이야기:** 채널의 연재 영상에서 — https://www.youtube.com/@code-illiterate
+**이 스킬이 만들어진 이야기:** 채널의 연재 영상에서 — https://www.youtube.com/@vibecodedream
 
 **의견 보내기:** 질문 · 오류 · "○○에서 써 봤더니 됐다" → [Issues](https://github.com/tolarge/one-thread-brain/issues)
 
