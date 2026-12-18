@@ -223,7 +223,7 @@ FEATURES.md           무엇을 말하면 무엇이 되는지 (영어)
 
 ## 만든 사람
 
-**바코드 (VIBE CODE DREAM)** — AI와 함께 앱을 만들고 운영하는 이야기를 담는 유튜브 연재.
+**바코드림 (VIBE CODE DREAM)** — AI와 함께 앱을 만들고 운영하는 이야기를 담는 유튜브 연재.
 채널: https://www.youtube.com/@vibecodedream
 
 **이 스킬이 만들어진 이야기:** 채널의 연재 영상에서 — https://www.youtube.com/@vibecodedream

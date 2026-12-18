@@ -223,7 +223,7 @@ Skill files are in English (the AI reads them). The agent talks to you, reports,
 
 ## Credits
 
-Made by **바코드 (VIBE CODE DREAM)** — a YouTube series about building and running apps with AI.
+Made by **바코드림 (VIBE CODE DREAM)** — a YouTube series about building and running apps with AI.
 Channel: https://www.youtube.com/@vibecodedream
 
 **The story behind this skill:** in the series episodes on the channel — https://www.youtube.com/@vibecodedream
